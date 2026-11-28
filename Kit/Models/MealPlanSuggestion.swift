@@ -41,6 +41,8 @@ public struct MealProposal: Decodable, Hashable, Sendable {
     public let kept: Bool
     /// Why the recipe goes with the rest of the plan.
     public let reasons: [PlanReason]
+    /// The side the planner proposes to serve with the recipe; `nil` for dishes served without one and from older servers.
+    public let side: RecipeSummary?
 
     /// The day and meal the proposal is for.
     public var slot: MealSlot {
@@ -53,7 +55,7 @@ public struct MealProposal: Decodable, Hashable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case date, meal, recipe, kept, reasons
+        case date, meal, recipe, kept, reasons, side
     }
 
     public init(from decoder: any Decoder) throws {
@@ -63,6 +65,7 @@ public struct MealProposal: Decodable, Hashable, Sendable {
         recipe = try container.decode(RecipeSummary.self, forKey: .recipe)
         kept = try container.decode(Bool.self, forKey: .kept)
         reasons = try container.decodeIfPresent([PlanReason].self, forKey: .reasons) ?? []
+        side = try container.decodeIfPresent(RecipeSummary.self, forKey: .side)
     }
 }
 

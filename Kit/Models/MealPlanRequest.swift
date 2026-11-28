@@ -60,9 +60,20 @@ public struct MealPlanBatchEntry: Encodable, Equatable, Sendable {
     public let meal: MealType
     public let recipeID: Int
     public let servings: Int
+    /// Recipes served as sides with the dish; left out when there are none.
+    public let sideRecipeIDs: [Int]?
+
+    public init(date: DayDate, meal: MealType, recipeID: Int, servings: Int, sideRecipeIDs: [Int] = []) {
+        self.date = date
+        self.meal = meal
+        self.recipeID = recipeID
+        self.servings = servings
+        self.sideRecipeIDs = sideRecipeIDs.isEmpty ? nil : sideRecipeIDs
+    }
 
     private enum CodingKeys: String, CodingKey {
         case date, meal, servings
         case recipeID = "recipeId"
+        case sideRecipeIDs = "sideRecipeIds"
     }
 }

@@ -12,9 +12,14 @@ extension Replica {
             return LocalResult(body: resource(shownEntry(entry)), areas: [.plan], change: QueuedChange(created: created, createdKind: .mealPlanEntries))
         }
         if request.matches(.post, "meal-plan", "batch") {
-            let entries = try (request.body["entries"] as? [JSONObject] ?? []).map { try planEntry(from: $0) }
+            let bodies = request.body["entries"] as? [JSONObject] ?? []
+            let entries = try bodies.map { try planEntry(from: $0) }
             entries.forEach { put(.mealPlanEntries, $0) }
-            return LocalResult(body: resource(entries.map(shownEntry)), areas: [.plan], change: QueuedChange(created: entries.compactMap(\.recordID), createdKind: .mealPlanEntries))
+            let sides = try zip(entries, bodies).flatMap { entry, body in
+                try (body["side_recipe_ids"] as? [Int] ?? []).map { try addSide(toEntry: entry.recordID, from: ["recipe_id": $0]) }
+            }
+            let created = (entries + sides).compactMap(\.recordID)
+            return LocalResult(body: resource(entries.map(shownEntry)), areas: [.plan], change: QueuedChange(created: created, createdKind: .mealPlanEntries))
         }
         if request.matches(.post, "meal-plan", "*", "sides") {
             let side = try addSide(toEntry: request.id(at: 1), from: request.body)

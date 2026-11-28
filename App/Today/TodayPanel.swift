@@ -19,7 +19,7 @@ struct TodayPanel: View {
         }
         if let entry = model.upNext {
             Button {
-                onOpen(PlannedRecipe(entry))
+                onOpen(PlannedRecipe(entry, among: model.entries ?? []))
             } label: {
                 UpNextBanner(entry: entry, sides: model.upNextSides, today: model.today)
             }

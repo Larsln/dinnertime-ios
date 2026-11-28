@@ -17,6 +17,11 @@ extension PlanModel {
         sides(of: entry) + parts(of: entry)
     }
 
+    /// The recipe of an entry to open with its portions, next to everything else cooked for its meal.
+    func plannedRecipe(_ entry: MealPlanEntry) -> PlannedRecipe {
+        PlannedRecipe(entry, among: entries)
+    }
+
     /// Serves a recipe as a side with a planned meal.
     func addSide(_ recipe: RecipeSummary, to entry: MealPlanEntry) async {
         await change {

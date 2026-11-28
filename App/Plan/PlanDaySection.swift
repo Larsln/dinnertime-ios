@@ -28,7 +28,7 @@ struct PlanDaySection: View {
                 .id(day)
             }
             ForEach(entries) { entry in
-                NavigationLink(value: entry.recipe) {
+                NavigationLink(value: model.plannedRecipe(entry)) {
                     HStack(alignment: .center, spacing: Self.columnSpacing) {
                         if entry.id == entries.first?.id {
                             PlanDayMarker(day: day, onAdd: onAdd)

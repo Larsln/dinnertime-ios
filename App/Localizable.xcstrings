@@ -2633,6 +2633,26 @@
         }
       }
     },
+    "Plan with this side": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit dieser Beilage planen"
+          }
+        }
+      }
+    },
+    "Plan without this side": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne diese Beilage planen"
+          }
+        }
+      }
+    },
     "Please enter a valid server address.": {
       "localizations": {
         "de": {
@@ -3273,6 +3293,16 @@
         }
       }
     },
+    "Side: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beilage: %@"
+          }
+        }
+      }
+    },
     "Sides": {
       "localizations": {
         "de": {
@@ -3619,6 +3649,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diese Werte hat die KI geschätzt. Bestätige oder korrigiere sie, damit Einkaufsliste und Umrechnungen stimmen."
+          }
+        }
+      }
+    },
+    "This meal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Essen"
           }
         }
       }
@@ -4380,6 +4420,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "hinterlegt"
+          }
+        }
+      }
+    },
+    "with %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mit %@"
           }
         }
       }

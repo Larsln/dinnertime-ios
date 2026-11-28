@@ -45,8 +45,8 @@ struct RecipeListView: View {
                 }
             }
             .navigationDestination(for: PlannedRecipe.self) { planned in
-                RecipeDetailView(session: session, summary: planned.recipe, plannedServings: planned.servings, onUpdate: model.replace) {
-                    model.remove(id: planned.recipe.id)
+                PlannedRecipeView(session: session, planned: planned, onUpdate: model.replace) { id in
+                    model.remove(id: id)
                 }
             }
             .settingsToolbar(session: session)

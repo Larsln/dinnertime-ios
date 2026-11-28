@@ -16,6 +16,14 @@ extension Collection where Element == MealPlanEntry {
         companions(of: meal).filter(\.isPart)
     }
 
+    /// Everything cooked for the meal `entry` belongs to: the dish, then its sides, then the parts made at home.
+    ///
+    /// A side or part whose meal is not among the entries stands alone.
+    public func table(of entry: MealPlanEntry) -> [MealPlanEntry] {
+        let meal = entry.parentID.flatMap { id in first { $0.id == id } } ?? entry
+        return [meal] + sides(of: meal) + parts(of: meal)
+    }
+
     private func companions(of meal: MealPlanEntry) -> [MealPlanEntry] {
         filter { $0.parentID == meal.id }.sorted { ($0.id < 0 ? 1 : 0, abs($0.id)) < ($1.id < 0 ? 1 : 0, abs($1.id)) }
     }

@@ -1,7 +1,8 @@
 /// The proposals of the planner while the user locks and re-rolls them, before anything is saved.
 ///
 /// Locked proposals survive every new suggestion. Re-rolling one slot keeps all other
-/// proposals and avoids every recipe that slot was already offered.
+/// proposals and avoids every recipe that slot was already offered. A proposal may come with a side,
+/// which the user can decline; that choice stays while the slot keeps its recipe.
 public struct ProposalBoard: Sendable {
     /// Proposals by date and meal.
     public private(set) var proposals: [MealProposal] = []
@@ -10,6 +11,8 @@ public struct ProposalBoard: Sendable {
 
     private var locked: Set<MealSlot> = []
     private var avoided: [MealSlot: [MealAssignment]] = [:]
+    /// The sides offered with the proposals, see ``takeSides(of:keepingOthers:)``.
+    var sides: [MealSlot: SideChoice] = [:]
 
     public init() {}
 
@@ -42,6 +45,7 @@ public struct ProposalBoard: Sendable {
 
     /// Shows the answer to a request for all slots; locks of slots that got no proposal end.
     public mutating func show(_ suggestions: MealSuggestions) {
+        takeSides(of: suggestions.proposals, keepingOthers: false)
         proposals = suggestions.proposals
         candidateCount = suggestions.candidateCount
         locked.formIntersection(proposals.map(\.slot))
@@ -61,11 +65,15 @@ public struct ProposalBoard: Sendable {
             return
         }
         avoided[slot, default: []].append(proposals[index].assignment)
+        takeSides(of: [replacement], keepingOthers: true)
         proposals[index] = replacement
     }
 
     /// The proposals as entries to save, each for `servings`.
     public func entries(servings: Int) -> [MealPlanBatchEntry] {
-        proposals.map { MealPlanBatchEntry(date: $0.date, meal: $0.meal, recipeID: $0.recipe.id, servings: servings) }
+        proposals.map { proposal in
+            let side = sides[proposal.slot].flatMap { $0.isServed ? $0.recipe.id : nil }
+            return MealPlanBatchEntry(date: proposal.date, meal: proposal.meal, recipeID: proposal.recipe.id, servings: servings, sideRecipeIDs: side.map { [$0] } ?? [])
+        }
     }
 }

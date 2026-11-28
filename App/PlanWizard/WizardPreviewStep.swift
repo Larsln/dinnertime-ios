@@ -9,13 +9,19 @@ struct WizardPreviewStep: View {
         PaperList {
             Section {
                 ForEach(model.board.proposals, id: \.slot) { proposal in
-                    ProposalRow(proposal: proposal, isLocked: model.board.isLocked(proposal.slot)) {
-                        model.toggleLock(proposal.slot)
-                    } onReroll: {
-                        Task {
-                            await model.reroll(proposal.slot)
+                    ProposalRow(
+                        proposal: proposal,
+                        isLocked: model.board.isLocked(proposal.slot),
+                        side: model.board.side(for: proposal.slot),
+                        servesSide: model.board.servesSide(for: proposal.slot),
+                        onToggleSide: { model.toggleSide(proposal.slot) },
+                        onToggleLock: { model.toggleLock(proposal.slot) },
+                        onReroll: {
+                            Task {
+                                await model.reroll(proposal.slot)
+                            }
                         }
-                    }
+                    )
                 }
             } header: {
                 HStack {

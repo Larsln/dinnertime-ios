@@ -50,14 +50,14 @@ struct RecipeBrowser: View {
 
     @ViewBuilder
     private var detail: some View {
-        if let selection {
-            RecipeDetailView(
-                session: session,
-                summary: selection.recipe,
-                plannedServings: selection.servings,
-                isEmbedded: true,
-                onUpdate: model.replace
-            ) {
+        if let planned = selection?.planned {
+            PlannedRecipeView(session: session, planned: planned, isEmbedded: true, onUpdate: model.replace) { id in
+                model.remove(id: id)
+                selection = nil
+            }
+            .id(selection?.id)
+        } else if let selection {
+            RecipeDetailView(session: session, summary: selection.recipe, isEmbedded: true, onUpdate: model.replace) {
                 model.remove(id: selection.recipe.id)
                 self.selection = nil
             }

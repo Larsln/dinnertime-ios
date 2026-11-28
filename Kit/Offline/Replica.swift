@@ -90,6 +90,7 @@ struct Replica {
                 put(kind, record)
                 if kind == .mealPlanEntries {
                     dropStandIns(for: record)
+                    dropSideStandIns(for: record)
                 }
                 areas.formUnion(touched)
             }

@@ -13,7 +13,7 @@ struct PlanSideRows: View {
 
     var body: some View {
         ForEach(model.companions(of: entry)) { side in
-            NavigationLink(value: PlannedRecipe(side)) {
+            NavigationLink(value: model.plannedRecipe(side)) {
                 HStack(spacing: Self.columnSpacing) {
                     Color.clear
                         .frame(width: PlanDayMarker.width, height: 1)
@@ -39,7 +39,7 @@ struct PlanSideCards: View {
 
     var body: some View {
         ForEach(model.companions(of: entry)) { side in
-            NavigationLink(value: PlannedRecipe(side)) {
+            NavigationLink(value: model.plannedRecipe(side)) {
                 PlanSideLabel(side: side, verdict: model.ownVerdict(on: side))
                     .padding(8)
                     .frame(maxWidth: .infinity, alignment: .leading)

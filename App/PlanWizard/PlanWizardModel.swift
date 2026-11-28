@@ -81,6 +81,11 @@ final class PlanWizardModel: ErrorReporting {
         board.toggleLock(slot)
     }
 
+    /// Declines the side offered for a slot or takes it again.
+    func toggleSide(_ slot: MealSlot) {
+        board.toggleSide(for: slot)
+    }
+
     /// Saves the proposals as plan entries; returns whether the server accepted them.
     func save() async -> Bool {
         await work {

@@ -39,7 +39,7 @@ struct PlanView: View {
                 RecipeDetailView(session: session, summary: recipe)
             }
             .navigationDestination(for: PlannedRecipe.self) { planned in
-                RecipeDetailView(session: session, summary: planned.recipe, plannedServings: planned.servings)
+                PlannedRecipeView(session: session, planned: planned)
             }
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {

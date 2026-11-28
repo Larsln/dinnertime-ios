@@ -7,6 +7,10 @@ struct ProposalRow: View {
 
     let proposal: MealProposal
     let isLocked: Bool
+    /// The side offered with the recipe, if any, and whether it is saved with the meal.
+    var side: RecipeSummary?
+    var servesSide = false
+    var onToggleSide: () -> Void = {}
     let onToggleLock: () -> Void
     let onReroll: () -> Void
 
@@ -31,16 +35,21 @@ struct ProposalRow: View {
                 Text(verbatim: details)
                     .font(.caption)
                     .foregroundStyle(.inkMuted)
+                if let side {
+                    ProposalSideToggle(side: side, isServed: servesSide, onToggle: onToggleSide)
+                        .padding(.top, 2)
+                }
                 PlanReasonList(reasons: proposal.reasons)
                     .padding(.top, 2)
             }
             Spacer(minLength: 0)
             Button(isLocked ? "Unlock" : "Lock", systemImage: isLocked ? "lock.fill" : "lock.open", action: onToggleLock)
                 .tint(isLocked ? .accent : .inkMuted)
+                .labelStyle(.iconOnly)
             Button("Reroll", systemImage: "dice", action: onReroll)
                 .disabled(isLocked)
+                .labelStyle(.iconOnly)
         }
-        .labelStyle(.iconOnly)
         .buttonStyle(.borderless)
     }
 

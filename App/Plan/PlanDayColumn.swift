@@ -19,7 +19,7 @@ struct PlanDayColumn: View {
         VStack(alignment: .leading, spacing: 8) {
             header(showsPlus: !entries.isEmpty)
             ForEach(entries) { entry in
-                NavigationLink(value: entry.recipe) {
+                NavigationLink(value: model.plannedRecipe(entry)) {
                     PlanBoardCard(entry: entry, reasons: model.reasons[entry.id] ?? [], verdict: model.ownVerdict(on: entry))
                 }
                 .buttonStyle(.plain)

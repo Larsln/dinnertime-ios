@@ -100,6 +100,18 @@ extension Replica {
         remove(.mealPlanEntries, id)
     }
 
+    /// Removes the sides planned offline together with their meals that the server now sent as `entry`: those of
+    /// the same meal with the same recipe that never got an id of the server.
+    mutating func dropSideStandIns(for entry: JSONObject) {
+        guard let id = entry.recordID, id > 0, let parentID = entry["parent_id"] as? Int, entry["makes_product_id"] as? Int == nil else {
+            return
+        }
+        let recipeID = (entry["recipe"] as? JSONObject)?.recordID
+        for side in sides(ofEntry: parentID) where (side.recordID ?? 0) < 0 && (side["recipe"] as? JSONObject)?.recordID == recipeID {
+            remove(.mealPlanEntries, side.recordID ?? 0)
+        }
+    }
+
     /// Whether a dish is served with sides of the kind of a recipe.
     private func accepts(_ dish: JSONObject, _ side: JSONObject) -> Bool {
         (side["side_kind"] as? String).map((dish["side_options"] as? [String] ?? []).contains) ?? false
