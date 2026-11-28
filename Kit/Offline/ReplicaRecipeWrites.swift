@@ -42,6 +42,7 @@ extension Replica {
         [
             "id": id, "title": "", "slug": "", "description": NSNull(), "course": NSNull(), "course_name": NSNull(),
             "side_kind": NSNull(), "side_options": [String](),
+            "yields_product_id": NSNull(), "yields_product": NSNull(), "yields_quantity": NSNull(), "yields_unit_id": NSNull(),
             "servings": NSNull(), "yield_text": NSNull(), "prep_minutes": NSNull(), "cook_minutes": NSNull(),
             "cover_url": NSNull(), "cover_thumb_url": NSNull(), "tags": [JSONObject](), "rating": NSNull(), "is_favorite": false,
             "average_rating": NSNull(), "rating_count": 0, "source_url": NSNull(), "source_platform": NSNull(),
@@ -51,10 +52,14 @@ extension Replica {
 
     /// Takes over the fields a recipe input carries; nested lists replace the stored ones as a whole.
     private mutating func fill(_ recipe: inout JSONObject, from body: JSONObject) {
-        for field in ["title", "description", "side_kind", "side_options", "servings", "yield_text", "prep_minutes", "cook_minutes", "source_url"] {
+        for field in ["title", "description", "side_kind", "side_options", "yields_quantity", "yields_unit_id", "servings", "yield_text", "prep_minutes", "cook_minutes", "source_url"] {
             if let value = body[field] {
                 recipe[field] = value
             }
+        }
+        if let productID = body["yields_product_id"] {
+            recipe["yields_product_id"] = productID
+            recipe["yields_product"] = (productID as? Int).flatMap { record(.products, $0) } ?? NSNull()
         }
         if let course = body["course"] {
             recipe["course"] = course

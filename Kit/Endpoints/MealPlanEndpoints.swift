@@ -15,6 +15,8 @@ public enum MealPlanEndpoints {
         let recipeId: Int
         let eaterIds: [Int]
         let guests: Int
+        /// Left out when `nil`, so that the server makes what the household usually makes.
+        let homemadeRecipeIds: [Int]?
     }
 
     private struct VerdictBody: Encodable {
@@ -64,13 +66,15 @@ public enum MealPlanEndpoints {
     }
 
     /// `POST /meal-plan`: plans a recipe for the members with `eaterIDs` and a number of guests.
-    public static func create(date: DayDate, meal: MealType, recipeID: Int, eaterIDs: [Int], guests: Int) -> Endpoint<MealPlanEntry> {
-        .resource(.post, "meal-plan", body: EatersBody(date: date, meal: meal, recipeId: recipeID, eaterIds: eaterIDs, guests: guests))
+    ///
+    /// `homemadeRecipeIDs` names the recipes that make ingredients of the meal at home; `nil` leaves that to the server.
+    public static func create(date: DayDate, meal: MealType, recipeID: Int, eaterIDs: [Int], guests: Int, homemadeRecipeIDs: [Int]? = nil) -> Endpoint<MealPlanEntry> {
+        .resource(.post, "meal-plan", body: EatersBody(date: date, meal: meal, recipeId: recipeID, eaterIds: eaterIDs, guests: guests, homemadeRecipeIds: homemadeRecipeIDs))
     }
 
-    /// `PATCH /meal-plan/{id}`: moves an entry, swaps its recipe or changes who eats.
-    public static func update(id: Int, date: DayDate, meal: MealType, recipeID: Int, eaterIDs: [Int], guests: Int) -> Endpoint<MealPlanEntry> {
-        .resource(.patch, "meal-plan/\(id)", body: EatersBody(date: date, meal: meal, recipeId: recipeID, eaterIds: eaterIDs, guests: guests))
+    /// `PATCH /meal-plan/{id}`: moves an entry, swaps its recipe, changes who eats or what is made at home for it.
+    public static func update(id: Int, date: DayDate, meal: MealType, recipeID: Int, eaterIDs: [Int], guests: Int, homemadeRecipeIDs: [Int]? = nil) -> Endpoint<MealPlanEntry> {
+        .resource(.patch, "meal-plan/\(id)", body: EatersBody(date: date, meal: meal, recipeId: recipeID, eaterIds: eaterIDs, guests: guests, homemadeRecipeIds: homemadeRecipeIDs))
     }
 
     /// `POST /meal-plan/{id}/sides`: serves a side with a planned meal and answers with the side as an entry.

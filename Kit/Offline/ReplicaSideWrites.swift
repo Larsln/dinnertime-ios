@@ -24,6 +24,11 @@ extension Replica {
 
     /// The sides served with the meal with `id`.
     func sides(ofEntry id: Int?) -> [JSONObject] {
+        companions(ofEntry: id).filter { $0["makes_product_id"] as? Int == nil }
+    }
+
+    /// Everything that hangs on the meal with `id`: its sides and the parts made at home for it.
+    func companions(ofEntry id: Int?) -> [JSONObject] {
         all(.mealPlanEntries).filter { id != nil && $0["parent_id"] as? Int == id }
     }
 
@@ -53,8 +58,9 @@ extension Replica {
 
     /// Applies what changed on an entry to what hangs together with it.
     ///
-    /// A side that moved to another day or meal becomes a meal of its own. The sides of a meal follow its day, meal,
-    /// eaters and cooked state, and those a new dish is not served with are dropped.
+    /// A side or part that moved to another day or meal becomes a meal of its own. The sides of a meal follow its day,
+    /// meal, eaters and cooked state, and those a new dish is not served with are dropped. Its parts follow with
+    /// ``keepParts(with:)``.
     mutating func keepSides(with entry: inout JSONObject, before: JSONObject) {
         let snapshot = entry
         let differs: (String) -> Bool = { key in
@@ -63,6 +69,7 @@ extension Replica {
         guard entry["parent_id"] as? Int == nil else {
             if differs("date") || differs("meal") {
                 entry["parent_id"] = NSNull()
+                entry["makes_product_id"] = NSNull()
             }
             return
         }
@@ -82,11 +89,12 @@ extension Replica {
             }
             put(.mealPlanEntries, side)
         }
+        keepParts(with: entry)
     }
 
-    /// Removes an entry from the plan together with its sides.
+    /// Removes an entry from the plan together with its sides and parts.
     mutating func removeEntry(_ id: Int) {
-        for side in sides(ofEntry: id) {
+        for side in companions(ofEntry: id) {
             remove(.mealPlanEntries, side.recordID ?? 0)
         }
         remove(.mealPlanEntries, id)

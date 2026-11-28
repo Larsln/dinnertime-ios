@@ -8,6 +8,11 @@ public struct Recipe: Decodable, Hashable, Identifiable, Sendable {
     /// Address of the copy of the video the server keeps, for recipes imported from one.
     public let videoURL: URL?
     public let mealTagsLocked: Bool
+    /// The product the recipe makes for other dishes, with how much of it the recipe yields as written.
+    public let yieldsProduct: Product?
+    public let yieldsQuantity: Double?
+    /// Unit of the yield; `nil` counts pieces.
+    public let yieldsUnitID: Int?
     public let ingredients: [Ingredient]
     public let steps: [RecipeStep]
     public let tools: [Tool]
@@ -17,7 +22,8 @@ public struct Recipe: Decodable, Hashable, Identifiable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case sourcePlatform, mealTagsLocked, ingredients, steps, tools
+        case sourcePlatform, mealTagsLocked, yieldsProduct, yieldsQuantity, ingredients, steps, tools
+        case yieldsUnitID = "yieldsUnitId"
         case sourceURL = "sourceUrl"
         case videoURL = "videoUrl"
     }
@@ -29,6 +35,9 @@ public struct Recipe: Decodable, Hashable, Identifiable, Sendable {
         videoURL = try container.decodeIfPresent(URL.self, forKey: .videoURL)
         sourcePlatform = try container.decodeIfPresent(String.self, forKey: .sourcePlatform)
         mealTagsLocked = try container.decode(Bool.self, forKey: .mealTagsLocked)
+        yieldsProduct = try container.decodeIfPresent(Product.self, forKey: .yieldsProduct)
+        yieldsQuantity = try container.decodeIfPresent(Double.self, forKey: .yieldsQuantity)
+        yieldsUnitID = try container.decodeIfPresent(Int.self, forKey: .yieldsUnitID)
         ingredients = try container.decode([Ingredient].self, forKey: .ingredients)
         steps = try container.decode([RecipeStep].self, forKey: .steps)
         tools = try container.decode([Tool].self, forKey: .tools)

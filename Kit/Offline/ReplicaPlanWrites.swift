@@ -7,7 +7,9 @@ extension Replica {
         if request.matches(.post, "meal-plan") {
             let entry = try planEntry(from: request.body)
             put(.mealPlanEntries, entry)
-            return LocalResult(body: resource(shownEntry(entry)), areas: [.plan], change: QueuedChange(created: [entry.recordID ?? 0], createdKind: .mealPlanEntries))
+            let parts = try (request.body["homemade_recipe_ids"] as? [Int]).map { try chooseParts(of: entry, recipeIDs: $0) } ?? []
+            let created = [entry.recordID ?? 0] + parts.compactMap(\.recordID)
+            return LocalResult(body: resource(shownEntry(entry)), areas: [.plan], change: QueuedChange(created: created, createdKind: .mealPlanEntries))
         }
         if request.matches(.post, "meal-plan", "batch") {
             let entries = try (request.body["entries"] as? [JSONObject] ?? []).map { try planEntry(from: $0) }
@@ -41,6 +43,9 @@ extension Replica {
             }
             keepSides(with: &entry, before: before)
             put(.mealPlanEntries, entry)
+            if let recipeIDs = request.body["homemade_recipe_ids"] as? [Int] {
+                try chooseParts(of: entry, recipeIDs: recipeIDs)
+            }
             return LocalResult(body: resource(shownEntry(entry)), areas: [.plan], change: QueuedChange())
         }
         if request.matches(.post, "meal-plan", "shift") {

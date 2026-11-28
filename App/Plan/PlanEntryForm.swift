@@ -2,7 +2,7 @@ import DinnertimeKit
 import SwiftUI
 
 /// Form that plans a recipe for a day and meal, or changes a planned one: another recipe, day or meal,
-/// other people who eat, other sides.
+/// other people who eat, other sides, other ingredients made at home.
 struct PlanEntryForm: View {
     let session: AppSession
     let onSave: (PlanEntryDraft) async -> Bool
@@ -33,6 +33,7 @@ struct PlanEntryForm: View {
                     LabeledContent("Recipe", value: draft.recipe?.title ?? String(localized: "Choose"))
                 }
                 PlanSidesSection(session: session, draft: $draft)
+                PlanPartsSection(session: session, draft: $draft)
                 PlanEatersSection(draft: $draft, members: household.members)
             }
             .navigationTitle(draft.isChange ? "Change dish" : "Plan a meal")

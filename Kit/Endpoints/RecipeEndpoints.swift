@@ -34,6 +34,11 @@ public enum RecipeEndpoints {
         .resource(.get, "recipes/\(id)/sides")
     }
 
+    /// `GET /recipes/{id}/homemade`: the ingredients of a dish that can be made at home, each with the recipes that yield it.
+    public static func homemade(of id: Int) -> Endpoint<[HomemadeOption]> {
+        .resource(.get, "recipes/\(id)/homemade")
+    }
+
     /// `POST /recipes`: creates a recipe.
     public static func create(_ input: RecipeInput) -> Endpoint<Recipe> {
         .resource(.post, "recipes", body: input)

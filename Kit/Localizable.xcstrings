@@ -251,6 +251,16 @@
         }
       }
     },
+    "This recipe yields nothing the dish needs.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Rezept ergibt nichts, was das Gericht braucht."
+          }
+        }
+      }
+    },
     "This side is not served with this dish.": {
       "localizations": {
         "de": {

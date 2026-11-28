@@ -37,6 +37,16 @@
         }
       }
     },
+    "%@ times the recipe": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-fache Menge"
+          }
+        }
+      }
+    },
     "%@ · paused": {
       "localizations": {
         "de": {
@@ -689,6 +699,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mengen in geschweiften Klammern, z. B. {200} g, passen sich den Portionen an."
+          }
+        }
+      }
+    },
+    "As an ingredient of other dishes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als Zutat für andere Gerichte"
           }
         }
       }
@@ -1473,6 +1493,16 @@
         }
       }
     },
+    "For recipes such as tortillas or stock. Dishes that need the product can then make it at home in place of buying it. The quantity is what the recipe makes as written.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für Rezepte wie Tortillas oder Brühe. Gerichte, die das Produkt brauchen, können es dann selber machen statt kaufen. Die Menge gilt für das Rezept, wie es geschrieben ist."
+          }
+        }
+      }
+    },
     "Grams": {
       "localizations": {
         "de": {
@@ -1549,6 +1579,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tastatur ausblenden"
+          }
+        }
+      }
+    },
+    "Homemade: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selbst gemacht: %@"
           }
         }
       }
@@ -1819,6 +1859,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mittagessen"
+          }
+        }
+      }
+    },
+    "Make at home, do not buy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selber machen statt kaufen"
           }
         }
       }
@@ -2773,6 +2823,16 @@
         }
       }
     },
+    "Rather buy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lieber kaufen"
+          }
+        }
+      }
+    },
     "Rather something else? Decide together": {
       "localizations": {
         "de": {
@@ -3483,6 +3543,16 @@
         }
       }
     },
+    "The ingredients of the recipe go on the shopping list in place of the product. The choice also applies to the next meals.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Zutaten des Rezepts kommen statt des Produkts auf die Einkaufsliste. Die Wahl gilt auch für die nächsten Gerichte."
+          }
+        }
+      }
+    },
     "The other person liked this – do you?": {
       "localizations": {
         "de": {
@@ -4049,6 +4119,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ergibt"
+          }
+        }
+      }
+    },
+    "Yields the product": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergibt das Produkt"
           }
         }
       }

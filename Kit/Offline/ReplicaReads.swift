@@ -37,6 +37,9 @@ extension Replica {
         var recipe = recipe
         recipe["tags"] = (recipe["tags"] as? [Any] ?? []).map { current(.tags, $0) }
         recipe["tools"] = (recipe["tools"] as? [Any] ?? []).map { current(.tools, $0) }
+        if recipe["yields_product"] != nil {
+            recipe["yields_product"] = current(.products, recipe["yields_product"])
+        }
         recipe["ingredients"] = (recipe["ingredients"] as? [JSONObject] ?? []).map { line in
             var line = line
             line["product"] = current(.products, line["product"])
@@ -109,6 +112,9 @@ extension Replica {
         }
         if request.matches(.get, "recipes", "*") {
             return resource(shownRecipe(try existing(.recipes, request.id(at: 1))))
+        }
+        if request.matches(.get, "recipes", "*", "homemade") {
+            return resource(try homemadeOptions(forRecipe: request.id(at: 1)))
         }
         if request.matches(.get, "recipes", "*", "sides") {
             return resource(try sideOptions(forRecipe: request.id(at: 1)))

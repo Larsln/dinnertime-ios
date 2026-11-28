@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		001D1A7FDDB3F11812C339C3 /* ProductPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B08FE971C3301C054EADE5C8 /* ProductPickerView.swift */; };
+		007E8B0786528D9DE1DC6DBC /* HomemadeOfflineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B39CAAFFEBA46ED96BFEA8 /* HomemadeOfflineTests.swift */; };
 		0089468E2F46627CB8AC4510 /* WizardDaysStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EA1B12CB99B84E879A46CED /* WizardDaysStep.swift */; };
 		0121AD8BDABDCAE11A5F6141 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 425AE7D2DAE0D9087CACBDFC /* Store.swift */; };
 		02ED060A3E9E07C65E54596C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DA1EB14DC64FEE81B714297 /* AppDelegate.swift */; };
@@ -75,6 +76,7 @@
 		26FDA68AF67DEF6B495C63CB /* IngredientRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322E726C35F1A4E2C5E3E8FB /* IngredientRow.swift */; };
 		27BE79360559045F163B86AF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C615284C577CCAD59B0597E7 /* PrivacyInfo.xcprivacy */; };
 		283B78A258E677FEF4C365F0 /* Course.swift in Sources */ = {isa = PBXBuildFile; fileRef = 023C985F9EEC0E9D25F6E297 /* Course.swift */; };
+		29C8BFF19BFD05D1C3B4806F /* PlanPartsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 812966D6FB7245B0613D5E18 /* PlanPartsSection.swift */; };
 		2A6F1A77ED774C4E04E5ABDB /* BundledProductIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = D25245E982A6982320B3EBAB /* BundledProductIcons.swift */; };
 		2BCE9A373E7D4C574351A5DC /* ErrorLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081F8AA82ACB82CBDF01E1B5 /* ErrorLog.swift */; };
 		2CD4D27C168789542A199AD8 /* StepGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42E1DA2558E5CC6375BFB47B /* StepGroup.swift */; };
@@ -101,6 +103,7 @@
 		3887350B657F7CC85B5DF313 /* RecordRepair.swift in Sources */ = {isa = PBXBuildFile; fileRef = C89E1EACD16B3AAA44078E84 /* RecordRepair.swift */; };
 		396E4F2227374864A712437C /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E31D3EDB21748F17B2CB87E /* APIClient.swift */; };
 		3BB812117156D4BBE57FF9E1 /* Outbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBA9127B9206393DEC96613E /* Outbox.swift */; };
+		3C76B7623CD636C3F52259E3 /* ReplicaPartWrites.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02A81E6E47CBEAF92042CD8 /* ReplicaPartWrites.swift */; };
 		3D53C8AA6845759EDE3961D6 /* ImportedRecipeLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80FEEDAB1A0455339BD0AE0B /* ImportedRecipeLink.swift */; };
 		3FE526B705BF895229525E1E /* PlanDaySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18C5F523E58DAA7C2481B6C9 /* PlanDaySection.swift */; };
 		400DBDE5357C961B06837904 /* MergeProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6080FB135C3DE83D142EAC9 /* MergeProductView.swift */; };
@@ -168,6 +171,7 @@
 		5DA90BCA399133A889BF231D /* ToolEndpoints.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A9C0414F542B5132FB6CF7C /* ToolEndpoints.swift */; };
 		5DCB3C1D3C8C7050D4FBEE55 /* RecipeBasicsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72593F2516FFDD8663752557 /* RecipeBasicsSection.swift */; };
 		5DF680B8537DD70AC4A5F0E7 /* ReadableWidth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06945EF4FD0AC6C0288DB844 /* ReadableWidth.swift */; };
+		5E115DA623A57170BC022E3D /* HomemadeOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03C91F1932EB29868D558C21 /* HomemadeOption.swift */; };
 		5E2245FE81BC7BD63F58221D /* ShoppingList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90E8DB4A6F6B2A61EAFA53B9 /* ShoppingList.swift */; };
 		5FFCE79181B00B03F720D80A /* ErrorLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 014359F492CFB7AEDDDE1EEE /* ErrorLogView.swift */; };
 		60F5B650DDA243996CF7A47C /* ReorderHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67BC7191463B694AE0581335 /* ReorderHeader.swift */; };
@@ -265,6 +269,7 @@
 		956DCBABB29A05F5E16F6A0C /* StepTextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 706EA9596037F939A75DDDBF /* StepTextTests.swift */; };
 		9574F2C651CD397E44BD443E /* BricolageGrotesque-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 58E924DF8F6B5920E167A976 /* BricolageGrotesque-OFL.txt */; };
 		9584E76528C6B9F807D3A6A3 /* PlanSides.swift in Sources */ = {isa = PBXBuildFile; fileRef = C89E04BA157F7D6558C338A3 /* PlanSides.swift */; };
+		9642558391FFA812F344EB46 /* RecipeYieldSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9735FAA6EDD7BE69C148BEA5 /* RecipeYieldSection.swift */; };
 		964E83EA9482FBD9BD54C61B /* SidePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0630435CB8FCD863211B498D /* SidePickerView.swift */; };
 		969068D12191E928451DE8C6 /* Brand.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DC454A4BE4E595DD68156241 /* Brand.xcassets */; };
 		96C1F475DD029DCF55012E3D /* OfflineIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8AB1636F199D56E115CB1A7 /* OfflineIndicator.swift */; };
@@ -343,6 +348,7 @@
 		C20E80DEC2559D64A604327F /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = C962563D450E15FA9D194801 /* Recipe.swift */; };
 		C226449C1DEBAA5F2ED43CEC /* IngredientDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D3D8A64ABDEE7B6690D676 /* IngredientDraft.swift */; };
 		C2AAB5ACE9053D36397EAF65 /* ImportedRecipeTitles.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCE70A4DD65034031387A622 /* ImportedRecipeTitles.swift */; };
+		C3693DF337C4CBC66FCD8922 /* HomemadeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B19A83DB12449BF78CC5D20 /* HomemadeTests.swift */; };
 		C37796FA25D57A8D1B941EF8 /* ReplicaRecipeFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 469ED195F75BCC985B6DE83B /* ReplicaRecipeFilter.swift */; };
 		C3B63A68922BF279932B334D /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB685E1C8196C9FBC233D95C /* RootView.swift */; };
 		C3E3D7DFC7DB4819CBADE722 /* MealPlanSuggestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B118CA10317196FA14101EF /* MealPlanSuggestion.swift */; };
@@ -408,6 +414,7 @@
 		ED5A6374C98C1414C5D9ECBB /* ServerSetupModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70E15169ED04FD887705F505 /* ServerSetupModel.swift */; };
 		EDEF7936BD8C89C8A1302221 /* MealPlanEndpoints.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF3AADEA49557A085A80A422 /* MealPlanEndpoints.swift */; };
 		EF11CF36F8117E307ECDAFB7 /* MealSlotSelectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 989201E49B10887012498F1E /* MealSlotSelectionTests.swift */; };
+		EF34E023096958DF01E11EEF /* HomemadeSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 838F397566E30D1D8790A1CE /* HomemadeSupport.swift */; };
 		F0BCEAFD2AEBBBFADE20475C /* PreferenceToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8C5D2AAEB2FA17BC93EC20 /* PreferenceToggle.swift */; };
 		F10217246FF12C0E578314CE /* OIDCClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 126D20BDF67FCE9FBC20E305 /* OIDCClient.swift */; };
 		F10B628F07AD29779CC74256 /* RealtimeArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62700ACF72AC387E20470543 /* RealtimeArea.swift */; };
@@ -527,7 +534,9 @@
 		01F9C1DC5F93F949D37BD2C3 /* recipe.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = recipe.json; sourceTree = "<group>"; };
 		02158CDAA035E830B4F5BFEA /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfiguration.swift; sourceTree = "<group>"; };
 		023C985F9EEC0E9D25F6E297 /* Course.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Course.swift; sourceTree = "<group>"; };
+		03C91F1932EB29868D558C21 /* HomemadeOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomemadeOption.swift; sourceTree = "<group>"; };
 		04056747ED6882BF34CD5CEB /* StockedNeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockedNeed.swift; sourceTree = "<group>"; };
+		04B39CAAFFEBA46ED96BFEA8 /* HomemadeOfflineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomemadeOfflineTests.swift; sourceTree = "<group>"; };
 		057FB2985EBF1E47BBE86E86 /* RecipePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipePickerView.swift; sourceTree = "<group>"; };
 		05A595D5D921842A42C6A97F /* HouseholdStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HouseholdStore.swift; sourceTree = "<group>"; };
 		0630435CB8FCD863211B498D /* SidePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidePickerView.swift; sourceTree = "<group>"; };
@@ -737,8 +746,10 @@
 		7EFDBEB3EDF8A1E312287E13 /* RecordKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordKind.swift; sourceTree = "<group>"; };
 		80632D92CD94ABCDBD7FE28F /* DinnertimeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DinnertimeApp.swift; sourceTree = "<group>"; };
 		80FEEDAB1A0455339BD0AE0B /* ImportedRecipeLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportedRecipeLink.swift; sourceTree = "<group>"; };
+		812966D6FB7245B0613D5E18 /* PlanPartsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanPartsSection.swift; sourceTree = "<group>"; };
 		81661469025947D3E99ABEE1 /* ImportStatusLine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportStatusLine.swift; sourceTree = "<group>"; };
 		8241DECB9D7C918C9D0372AE /* RecipeQuery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeQuery.swift; sourceTree = "<group>"; };
+		838F397566E30D1D8790A1CE /* HomemadeSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomemadeSupport.swift; sourceTree = "<group>"; };
 		83BB7315A81D49B11B603D3C /* recipes-page.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "recipes-page.json"; sourceTree = "<group>"; };
 		83BE2E2F91221FB2A300E74C /* OfflineFilesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineFilesTests.swift; sourceTree = "<group>"; };
 		86D437FBE4654C3DE770E562 /* ReplicaStores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplicaStores.swift; sourceTree = "<group>"; };
@@ -747,6 +758,7 @@
 		8A3592F3D2B6C56371D6CED4 /* ProductFactsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductFactsSection.swift; sourceTree = "<group>"; };
 		8AEE1E825F1800A3FDE403AE /* ShoppingItemActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingItemActions.swift; sourceTree = "<group>"; };
 		8B0AAFC2003307B9C56C760E /* RecipeEndpoints.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeEndpoints.swift; sourceTree = "<group>"; };
+		8B19A83DB12449BF78CC5D20 /* HomemadeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomemadeTests.swift; sourceTree = "<group>"; };
 		8C27DAE46E5991E5BC437FA5 /* HouseholdSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HouseholdSettings.swift; sourceTree = "<group>"; };
 		8D2087BECC34B6E44242E330 /* DinnerSwipeCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DinnerSwipeCard.swift; sourceTree = "<group>"; };
 		8D2BCB1CA6A2DD36B12BE1F1 /* BlankText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlankText.swift; sourceTree = "<group>"; };
@@ -762,6 +774,7 @@
 		941B462B4BEDC8003DC04F58 /* ChipSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChipSelection.swift; sourceTree = "<group>"; };
 		949553F26563820592AEAB2B /* ServerInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerInfo.swift; sourceTree = "<group>"; };
 		967E8FFE030C2640D3A67D59 /* ProductConversionsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductConversionsSection.swift; sourceTree = "<group>"; };
+		9735FAA6EDD7BE69C148BEA5 /* RecipeYieldSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeYieldSection.swift; sourceTree = "<group>"; };
 		97BB9A2DC82BA8DD42B75EFE /* ImportOutcome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportOutcome.swift; sourceTree = "<group>"; };
 		983863BAD714E7D1A5D4CC7F /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		989201E49B10887012498F1E /* MealSlotSelectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealSlotSelectionTests.swift; sourceTree = "<group>"; };
@@ -927,6 +940,7 @@
 		ED5B32B603C8A9908976AFBB /* RecipeSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeSelection.swift; sourceTree = "<group>"; };
 		EDC8EEE5526A51E27E6871B1 /* PlanWizardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanWizardView.swift; sourceTree = "<group>"; };
 		EF3103231F7D498CFBE40751 /* PriceFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceFormatter.swift; sourceTree = "<group>"; };
+		F02A81E6E47CBEAF92042CD8 /* ReplicaPartWrites.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplicaPartWrites.swift; sourceTree = "<group>"; };
 		F032403C6E021527C6BF44CE /* ErrorLogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorLogTests.swift; sourceTree = "<group>"; };
 		F0AAF641818DD67281F998C6 /* PlanReasonText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanReasonText.swift; sourceTree = "<group>"; };
 		F0BC9210D9D77708A8C6308A /* SideOfflineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideOfflineTests.swift; sourceTree = "<group>"; };
@@ -1017,6 +1031,7 @@
 				E763B14E0803FAB3C00163E5 /* ReplicaCatalogWrites.swift */,
 				9BDA2CE419013BA067FC992B /* ReplicaFiles.swift */,
 				F2900DC2F8015B63098E4F80 /* ReplicaOffers.swift */,
+				F02A81E6E47CBEAF92042CD8 /* ReplicaPartWrites.swift */,
 				E612C1838B604C56E6FB2A5E /* ReplicaPlanWrites.swift */,
 				4BECAE7765D10EF2691C99A6 /* ReplicaPortionWrites.swift */,
 				FCD1A061F4FC96676EB3F6B3 /* ReplicaReads.swift */,
@@ -1098,6 +1113,7 @@
 				75522FB10855DCC01862CC33 /* RecipeStepsSection.swift */,
 				1DF43DBA35960AFE18C338B0 /* RecipeTagsSection.swift */,
 				BF63445FC218B29CE0DA81AF /* RecipeToolsSection.swift */,
+				9735FAA6EDD7BE69C148BEA5 /* RecipeYieldSection.swift */,
 				67BC7191463B694AE0581335 /* ReorderHeader.swift */,
 				3824060D293A3FFF7C841597 /* StepDraft.swift */,
 				5634C51D4D19DD0FF05A6EF5 /* TagSelectionView.swift */,
@@ -1144,6 +1160,9 @@
 				F032403C6E021527C6BF44CE /* ErrorLogTests.swift */,
 				D08BFED982CC4E3D419D6BFE /* Fixture.swift */,
 				3522510BEF0B18F46771AAF5 /* FormattingTests.swift */,
+				04B39CAAFFEBA46ED96BFEA8 /* HomemadeOfflineTests.swift */,
+				838F397566E30D1D8790A1CE /* HomemadeSupport.swift */,
+				8B19A83DB12449BF78CC5D20 /* HomemadeTests.swift */,
 				2818F90C58CA39BF95136DA5 /* ImportOutcomeTests.swift */,
 				F9F391CB95A62B1347CC06B2 /* KitchenQuantityTests.swift */,
 				1BA6B6E323D42DB3B557300F /* MealPlanSuggestionTests.swift */,
@@ -1315,6 +1334,7 @@
 				D72C8774158EA7CEA9EC4613 /* DayDate.swift */,
 				410FD6C2DB0C0C5BE3A81B02 /* DinnerPhase.swift */,
 				665CE9668BEED5B5530D99FB /* DinnerRound.swift */,
+				03C91F1932EB29868D558C21 /* HomemadeOption.swift */,
 				8C27DAE46E5991E5BC437FA5 /* HouseholdSettings.swift */,
 				FEBCF1C4FA0E3252B8F0BE4D /* ImportSettings.swift */,
 				120CE6BAC29D705EBFF60B4D /* MealPlanEntry.swift */,
@@ -1470,6 +1490,7 @@
 				BE061F12250D6E52996C4DFF /* PlanEntryRow.swift */,
 				D6F1544ACC43986C2245F417 /* PlanModel.swift */,
 				4DF7FB9211F4824A80038AEB /* PlanModel+Sides.swift */,
+				812966D6FB7245B0613D5E18 /* PlanPartsSection.swift */,
 				5A1A7FA8FD70E62DB8978D1D /* PlanReasonList.swift */,
 				F0AAF641818DD67281F998C6 /* PlanReasonText.swift */,
 				2F2883E496F61D2ABDB7ACF8 /* PlanShoppingStrip.swift */,
@@ -2098,6 +2119,7 @@
 				A0D89A52FEB4D59F2F36698E /* PlanEntryRow.swift in Sources */,
 				4E1FF0C6B142B0C45F47AB49 /* PlanModel+Sides.swift in Sources */,
 				0951A4BC90C7FE7500A99DFD /* PlanModel.swift in Sources */,
+				29C8BFF19BFD05D1C3B4806F /* PlanPartsSection.swift in Sources */,
 				0D2486C2D24B2E7ADFD21B50 /* PlanReasonList.swift in Sources */,
 				927EA46E6996D8686FE8B0ED /* PlanReasonText.swift in Sources */,
 				06E5CF2345DB338D0099C31F /* PlanShoppingStrip.swift in Sources */,
@@ -2167,6 +2189,7 @@
 				43EFA7E4B9CE56981CE41CE5 /* RecipeToolsSection.swift in Sources */,
 				556F906914DA831ABA6B6B22 /* RecipeWideHeader.swift in Sources */,
 				C6BBAD169E252B457A71711F /* RecipeWideLayout.swift in Sources */,
+				9642558391FFA812F344EB46 /* RecipeYieldSection.swift in Sources */,
 				0F4BEB6F37B3CEC3EECB4EE5 /* RenameStoreAlert.swift in Sources */,
 				B26745518D831E8CBB618A04 /* RenameToolAlert.swift in Sources */,
 				60F5B650DDA243996CF7A47C /* ReorderHeader.swift in Sources */,
@@ -2252,6 +2275,7 @@
 				5B72D6FF865FA13C34AC9AFB /* Envelope.swift in Sources */,
 				2BCE9A373E7D4C574351A5DC /* ErrorLog.swift in Sources */,
 				7B442FB4B26CE0B65663FB61 /* HTTPMethod.swift in Sources */,
+				5E115DA623A57170BC022E3D /* HomemadeOption.swift in Sources */,
 				0E98F76E7706D21E3B7F72D7 /* HouseholdSettings.swift in Sources */,
 				D01331640689AE0AEC638721 /* HouseholdSettingsEndpoints.swift in Sources */,
 				A9052BA925100A5401A0E46B /* ImageStore.swift in Sources */,
@@ -2323,6 +2347,7 @@
 				58E38EA6DF0EB39D9519D3FF /* ReplicaCatalogWrites.swift in Sources */,
 				382D6BCA112E68C0ADD560A1 /* ReplicaFiles.swift in Sources */,
 				75A1211680EB25591AA90732 /* ReplicaOffers.swift in Sources */,
+				3C76B7623CD636C3F52259E3 /* ReplicaPartWrites.swift in Sources */,
 				19EE3D390B79B33D4259ECE5 /* ReplicaPlanWrites.swift in Sources */,
 				4F951B370EB65584EE92D7FE /* ReplicaPortionWrites.swift in Sources */,
 				B9891BF0170B8B106154D1BF /* ReplicaReads.swift in Sources */,
@@ -2372,6 +2397,9 @@
 				F4BB4E698DD0F0D2F6652644 /* ErrorLogTests.swift in Sources */,
 				D9376B18C99DEFEBE9E24129 /* Fixture.swift in Sources */,
 				7B77F2DC156A80364639F93C /* FormattingTests.swift in Sources */,
+				007E8B0786528D9DE1DC6DBC /* HomemadeOfflineTests.swift in Sources */,
+				EF34E023096958DF01E11EEF /* HomemadeSupport.swift in Sources */,
+				C3693DF337C4CBC66FCD8922 /* HomemadeTests.swift in Sources */,
 				AE3A80D976D0B5AFC52013B4 /* ImportOutcomeTests.swift in Sources */,
 				4E5398C111EEAB971F68EDCE /* KitchenQuantityTests.swift in Sources */,
 				81638F87ACC996EE3B792D2D /* MealPlanSuggestionTests.swift in Sources */,

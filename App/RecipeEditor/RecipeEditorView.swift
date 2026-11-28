@@ -22,6 +22,7 @@ struct RecipeEditorView: View {
                 RecipeCoverSection(model: model)
                 RecipeTagsSection(model: model)
                 RecipeSidesSection(draft: $model.draft, kinds: model.sideKinds)
+                RecipeYieldSection(draft: $model.draft, units: model.units, session: model.session)
                 RecipeIngredientsSection(draft: $model.draft, units: model.units, session: model.session)
                 RecipeToolsSection(draft: $model.draft, session: model.session)
                 RecipeStepsSection(draft: $model.draft)

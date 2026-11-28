@@ -71,6 +71,10 @@ public struct RecipeInput: Encodable, Equatable, Sendable {
     public var sideKind: String?
     /// Keys of the kinds of side the dish is served with.
     public var sideOptions: [String]
+    /// The product the recipe makes for other dishes, how much of it and in which unit; without a unit it counts pieces.
+    public var yieldsProductID: Int?
+    public var yieldsQuantity: Double?
+    public var yieldsUnitID: Int?
     public var servings: Int?
     public var yieldText: String?
     public var prepMinutes: Int?
@@ -89,6 +93,9 @@ public struct RecipeInput: Encodable, Equatable, Sendable {
         course: String? = nil,
         sideKind: String? = nil,
         sideOptions: [String] = [],
+        yieldsProductID: Int? = nil,
+        yieldsQuantity: Double? = nil,
+        yieldsUnitID: Int? = nil,
         servings: Int? = nil,
         yieldText: String? = nil,
         prepMinutes: Int? = nil,
@@ -104,6 +111,9 @@ public struct RecipeInput: Encodable, Equatable, Sendable {
         self.course = course
         self.sideKind = sideKind
         self.sideOptions = sideOptions
+        self.yieldsProductID = yieldsProductID
+        self.yieldsQuantity = yieldsQuantity
+        self.yieldsUnitID = yieldsUnitID
         self.servings = servings
         self.yieldText = yieldText
         self.prepMinutes = prepMinutes
@@ -116,7 +126,9 @@ public struct RecipeInput: Encodable, Equatable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case title, description, course, sideKind, sideOptions, servings, yieldText, prepMinutes, cookMinutes, ingredients, steps
+        case title, description, course, sideKind, sideOptions, yieldsQuantity, servings, yieldText, prepMinutes, cookMinutes, ingredients, steps
+        case yieldsProductID = "yieldsProductId"
+        case yieldsUnitID = "yieldsUnitId"
         case sourceURL = "sourceUrl"
         case tagIDs = "tagIds"
         case toolIDs = "toolIds"
@@ -129,6 +141,9 @@ public struct RecipeInput: Encodable, Equatable, Sendable {
         try container.encode(course, forKey: .course)
         try container.encode(sideKind, forKey: .sideKind)
         try container.encode(sideOptions, forKey: .sideOptions)
+        try container.encode(yieldsProductID, forKey: .yieldsProductID)
+        try container.encode(yieldsQuantity, forKey: .yieldsQuantity)
+        try container.encode(yieldsUnitID, forKey: .yieldsUnitID)
         try container.encode(servings, forKey: .servings)
         try container.encode(yieldText, forKey: .yieldText)
         try container.encode(prepMinutes, forKey: .prepMinutes)

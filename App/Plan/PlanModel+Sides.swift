@@ -1,10 +1,20 @@
 import DinnertimeKit
 
-/// The sides of the planned meals.
+/// The sides of the planned meals and the ingredients made at home for them.
 extension PlanModel {
     /// The sides served with a meal.
     func sides(of entry: MealPlanEntry) -> [MealPlanEntry] {
         entries.sides(of: entry)
+    }
+
+    /// The ingredients of a meal that are made at home.
+    func parts(of entry: MealPlanEntry) -> [MealPlanEntry] {
+        entries.parts(of: entry)
+    }
+
+    /// What hangs on a meal: its sides, then the parts made at home for it.
+    func companions(of entry: MealPlanEntry) -> [MealPlanEntry] {
+        sides(of: entry) + parts(of: entry)
     }
 
     /// Serves a recipe as a side with a planned meal.

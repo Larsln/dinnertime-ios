@@ -20,7 +20,7 @@ final class PlanModel: ErrorReporting {
         self.session = session
     }
 
-    /// The meals of one day in the order they are eaten; sides are listed with ``sides(of:)``.
+    /// The meals of one day in the order they are eaten; sides and parts are listed with ``companions(of:)``.
     func entries(on day: DayDate) -> [MealPlanEntry] {
         let order = MealType.allCases
         return entries.meals
@@ -40,7 +40,7 @@ final class PlanModel: ErrorReporting {
         await loadReasons(of: week)
     }
 
-    /// Plans a recipe or changes a planned entry, together with its sides; returns whether the server accepted it.
+    /// Plans a recipe or changes a planned entry, together with its sides and what is made at home for it; returns whether the server accepted it.
     func save(_ draft: PlanEntryDraft) async -> Bool {
         guard let recipe = draft.recipe else {
             return false
@@ -49,9 +49,9 @@ final class PlanModel: ErrorReporting {
         return await change {
             try await saveSides(of: draft) {
                 if let id = draft.entryID {
-                    return try await session.send(MealPlanEndpoints.update(id: id, date: day, meal: draft.meal, recipeID: recipe.id, eaterIDs: draft.eaterIDs.sorted(), guests: draft.guests))
+                    return try await session.send(MealPlanEndpoints.update(id: id, date: day, meal: draft.meal, recipeID: recipe.id, eaterIDs: draft.eaterIDs.sorted(), guests: draft.guests, homemadeRecipeIDs: draft.homemadeSelection))
                 }
-                return try await session.send(MealPlanEndpoints.create(date: day, meal: draft.meal, recipeID: recipe.id, eaterIDs: draft.eaterIDs.sorted(), guests: draft.guests))
+                return try await session.send(MealPlanEndpoints.create(date: day, meal: draft.meal, recipeID: recipe.id, eaterIDs: draft.eaterIDs.sorted(), guests: draft.guests, homemadeRecipeIDs: draft.homemadeSelection))
             }
         }
     }

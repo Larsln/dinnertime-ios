@@ -11,6 +11,13 @@ struct RecipeDraft {
     var sideKind: String?
     /// Keys of the kinds of side the dish is served with.
     var sideOptions: Set<String> = []
+    /// The product the recipe makes for other dishes, with how much of it the recipe yields as written.
+    var yieldsProduct: Product?
+    var yieldsQuantity: Double?
+    /// What was typed as yield and cannot be read; `nil` while the quantity is fine.
+    var unreadableYield: String?
+    /// Unit of the yield; `nil` counts pieces.
+    var yieldsUnitID: Int?
     var servings: Int?
     var yieldText = ""
     var prepMinutes: Int?
@@ -33,6 +40,9 @@ struct RecipeDraft {
         course = recipe.summary.course
         sideKind = recipe.summary.sideKind
         sideOptions = Set(recipe.summary.sideOptions)
+        yieldsProduct = recipe.yieldsProduct
+        yieldsQuantity = recipe.yieldsQuantity
+        yieldsUnitID = recipe.yieldsUnitID
         servings = recipe.summary.servings
         yieldText = recipe.summary.yieldText ?? ""
         prepMinutes = recipe.summary.prepMinutes
@@ -53,9 +63,9 @@ struct RecipeDraft {
         title.nilIfBlank != nil
     }
 
-    /// Whether a line that would be saved carries a quantity that cannot be read.
+    /// Whether a line that would be saved, or the yield, carries a quantity that cannot be read.
     var hasUnreadableQuantity: Bool {
-        ingredientGroups.contains { group in
+        (yieldsProduct != nil && unreadableYield != nil) || ingredientGroups.contains { group in
             group.rows.contains { $0.isFilled && $0.unreadableQuantity != nil }
         }
     }
@@ -68,7 +78,7 @@ struct RecipeDraft {
     }
 
     /// The draft as the API accepts it, without empty lines and steps; every row carries the title of its group as section.
-    /// A side is not served with sides itself.
+    /// A side is not served with sides itself, and a yield belongs to its product.
     var input: RecipeInput {
         RecipeInput(
             title: title.nilIfBlank ?? "",
@@ -76,6 +86,9 @@ struct RecipeDraft {
             course: course,
             sideKind: sideKind,
             sideOptions: sideKind == nil ? sideOptions.sorted() : [],
+            yieldsProductID: yieldsProduct?.id,
+            yieldsQuantity: yieldsProduct == nil ? nil : yieldsQuantity,
+            yieldsUnitID: yieldsProduct == nil ? nil : yieldsUnitID,
             servings: servings,
             yieldText: yieldText.nilIfBlank,
             prepMinutes: prepMinutes,

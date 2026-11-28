@@ -109,7 +109,7 @@ struct PlanView: View {
 
     /// Opens a planned meal for changes.
     private func edit(_ entry: MealPlanEntry) {
-        draft = PlanEntryDraft(entry: entry, sides: model.sides(of: entry))
+        draft = PlanEntryDraft(entry: entry, sides: model.sides(of: entry), parts: model.parts(of: entry))
     }
 
     /// Opens the side picker for a planned meal.

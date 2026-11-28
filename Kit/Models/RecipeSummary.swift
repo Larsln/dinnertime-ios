@@ -20,6 +20,8 @@ public struct RecipeSummary: Decodable, Hashable, Identifiable, Sendable {
     public let sideKind: String?
     /// Keys of the kinds of side the dish is served with; empty for a dish served without sides.
     public let sideOptions: [String]
+    /// The product the recipe makes, for dishes that use it as an ingredient.
+    public let yieldsProductID: Int?
     public let servings: Int?
     public let yieldText: String?
     public let prepMinutes: Int?
@@ -39,7 +41,7 @@ public struct RecipeSummary: Decodable, Hashable, Identifiable, Sendable {
     public let ratingCount: Int
 
     private enum CodingKeys: String, CodingKey {
-        case id, title, slug, description, course, courseName, sideKind, sideOptions, servings, yieldText, prepMinutes, cookMinutes, tags
+        case id, title, slug, description, course, courseName, sideKind, sideOptions, yieldsProductID = "yieldsProductId", servings, yieldText, prepMinutes, cookMinutes, tags
         case rating, isFavorite, averageRating, ratingCount
         case coverURL = "coverUrl"
         case coverThumbURL = "coverThumbUrl"
@@ -55,6 +57,7 @@ public struct RecipeSummary: Decodable, Hashable, Identifiable, Sendable {
         courseName = try container.decodeIfPresent(String.self, forKey: .courseName)
         sideKind = try container.decodeIfPresent(String.self, forKey: .sideKind)
         sideOptions = try container.decodeIfPresent([String].self, forKey: .sideOptions) ?? []
+        yieldsProductID = try container.decodeIfPresent(Int.self, forKey: .yieldsProductID)
         servings = try container.decodeIfPresent(Int.self, forKey: .servings)
         yieldText = try container.decodeIfPresent(String.self, forKey: .yieldText)
         prepMinutes = try container.decodeIfPresent(Int.self, forKey: .prepMinutes)

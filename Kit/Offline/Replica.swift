@@ -88,6 +88,9 @@ struct Replica {
             let touched: Set<RealtimeArea> = kind == .stores ? [kind.area, .shopping] : [kind.area]
             for record in changes.changed[kind] ?? [] {
                 put(kind, record)
+                if kind == .mealPlanEntries {
+                    dropStandIns(for: record)
+                }
                 areas.formUnion(touched)
             }
             for id in changes.deleted[kind] ?? [] where record(kind, id) != nil {
