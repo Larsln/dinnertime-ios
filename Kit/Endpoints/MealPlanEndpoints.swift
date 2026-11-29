@@ -119,6 +119,12 @@ public enum MealPlanEndpoints {
         .empty(.delete, "meal-plan/\(id)")
     }
 
+    /// `POST /meal-plan/{id}/skip`: lets a meal fall out with its sides and parts; the server puts what was
+    /// bought for it into the pantry.
+    public static func skip(id: Int) -> Endpoint<Void> {
+        .empty(.post, "meal-plan/\(id)/skip")
+    }
+
     /// `POST /meal-plan/suggest`: proposes recipes for slots without saving anything.
     public static func suggest(_ request: MealPlanSuggestionRequest) -> Endpoint<MealSuggestions> {
         .plain(.post, "meal-plan/suggest", body: request)

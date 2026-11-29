@@ -58,7 +58,7 @@ extension Replica {
             moved.forEach { put(.mealPlanEntries, $0) }
             return LocalResult(body: resource(moved.map(shownEntry)), areas: [.plan], change: QueuedChange())
         }
-        if request.matches(.delete, "meal-plan", "*") {
+        if request.matches(.delete, "meal-plan", "*") || request.matches(.post, "meal-plan", "*", "skip") {
             removeEntry(try existing(.mealPlanEntries, request.id(at: 1)).recordID ?? 0)
             return LocalResult(areas: [.plan], change: QueuedChange())
         }

@@ -13,6 +13,19 @@ public enum AuthEndpoints {
         let deviceName: String
     }
 
+    private struct MealCheckBody: Encodable {
+        let mealCheckTime: ClockTime?
+
+        private enum CodingKeys: String, CodingKey {
+            case mealCheckTime
+        }
+
+        func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(mealCheckTime, forKey: .mealCheckTime)
+        }
+    }
+
     /// `GET /server`: describes the server and validates its address.
     public static var server: Endpoint<ServerInfo> {
         .plain(.get, "server", requiresAuthentication: false)
@@ -38,5 +51,10 @@ public enum AuthEndpoints {
     /// `GET /auth/user`: the signed-in user.
     public static var user: Endpoint<User> {
         .resource(.get, "auth/user")
+    }
+
+    /// `PATCH /auth/user`: sets the time of day from which the user is asked how the meals were; `nil` stops asking.
+    public static func setMealCheckTime(_ time: ClockTime?) -> Endpoint<User> {
+        .resource(.patch, "auth/user", body: MealCheckBody(mealCheckTime: time))
     }
 }

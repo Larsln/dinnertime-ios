@@ -11,6 +11,7 @@ struct MainTabView: View {
 
     @State private var area = Area.recipes
     @State private var router = ImportRouter.shared
+    @State private var mealChecks = MealCheckRouter.shared
     @State private var realtime: RealtimeClient
     @State private var household: HouseholdStore
     @Environment(\.scenePhase) private var scenePhase
@@ -78,6 +79,12 @@ struct MainTabView: View {
                 area = .recipes
             }
         }
+        .onChange(of: mealChecks.request, initial: true) { _, request in
+            if request != nil {
+                area = .recipes
+            }
+        }
+        .keepsMealChecksScheduled(session: session)
     }
 
     private var rejectionIsPresented: Binding<Bool> {

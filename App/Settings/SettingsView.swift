@@ -27,6 +27,7 @@ struct SettingsView: View {
                     }
                 }
                 HouseholdSettingsSection()
+                MealCheckSection(session: session)
                 ImportSettingsSection(session: session)
                 Section {
                     NavigationLink("Error log") {

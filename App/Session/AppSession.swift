@@ -88,6 +88,12 @@ final class AppSession {
         await endSession()
     }
 
+    /// Sets the time of day from which the user is asked how the meals were; `nil` stops asking.
+    func setMealCheckTime(_ time: ClockTime?) async throws {
+        user = try await send(AuthEndpoints.setMealCheckTime(time))
+        _ = try? await send(AuthEndpoints.user)
+    }
+
     /// Performs an API call as the signed-in user and notes its failure in the error log.
     func send<Response>(_ endpoint: Endpoint<Response>) async throws -> Response {
         do {

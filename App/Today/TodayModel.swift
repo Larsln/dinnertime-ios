@@ -6,9 +6,14 @@ import Observation
 /// and the round that decides tonight's dinner while nothing is planned for today.
 @MainActor
 @Observable
-final class TodayModel {
+final class TodayModel: ErrorReporting {
     private static let daysAhead = 13
 
+    var errorMessage: String?
+    /// The answer about a meal that is being given.
+    var mealCheck: MealCheckPresentation?
+    /// The time of day the plan was last read at.
+    private(set) var clock = ClockTime(.now)
     /// The day the plan was last read on.
     private(set) var today = DayDate(.now)
     /// The entries from today on; `nil` until they were read.
@@ -16,7 +21,7 @@ final class TodayModel {
 
     let dinner: DinnerRoundModel
 
-    private let session: AppSession
+    let session: AppSession
 
     init(session: AppSession) {
         self.session = session
@@ -43,6 +48,7 @@ final class TodayModel {
         let day = DayDate(.now)
         if let loaded = try? await session.send(MealPlanEndpoints.entries(from: day, to: day.adding(days: Self.daysAhead))) {
             today = day
+            clock = ClockTime(.now)
             entries = loaded
         }
     }

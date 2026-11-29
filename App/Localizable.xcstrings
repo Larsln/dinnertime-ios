@@ -723,12 +723,32 @@
         }
       }
     },
+    "Ask how the meal was": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach dem Essen fragen"
+          }
+        }
+      }
+    },
     "At most %lld minutes": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Höchstens %lld Minuten"
+          }
+        }
+      }
+    },
+    "At this time Dinnertime asks how the meal was.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu dieser Uhrzeit fragt Dinnertime, wie das Essen war."
           }
         }
       }
@@ -869,6 +889,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ändere die Vorlieben oder wähle andere Tage."
+          }
+        }
+      }
+    },
+    "Check after the meal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abfrage nach dem Essen"
           }
         }
       }
@@ -1403,6 +1433,16 @@
         }
       }
     },
+    "Everything not cooked yet moves to the next day.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles noch nicht Gekochte rückt einen Tag weiter."
+          }
+        }
+      }
+    },
     "Everywhere": {
       "localizations": {
         "de": {
@@ -1603,6 +1643,26 @@
         }
       }
     },
+    "How was %@?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie war %@?"
+          }
+        }
+      }
+    },
+    "How was the meal?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie war das Essen?"
+          }
+        }
+      }
+    },
     "Icon on the shopping list": {
       "localizations": {
         "de": {
@@ -1689,6 +1749,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zutaten"
+          }
+        }
+      }
+    },
+    "Ingredients already bought go to the pantry.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereits gekaufte Zutaten kommen in den Vorrat."
           }
         }
       }
@@ -1983,6 +2053,16 @@
         }
       }
     },
+    "Move the whole plan by one day": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganzen Plan um einen Tag verschieben"
+          }
+        }
+      }
+    },
     "Name": {
       "localizations": {
         "de": {
@@ -2129,6 +2209,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nein"
+          }
+        }
+      }
+    },
+    "No answer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Angabe"
           }
         }
       }
@@ -2329,6 +2419,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nicht gekocht"
+          }
+        }
+      }
+    },
+    "Not cooked today": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute nicht gekocht"
           }
         }
       }
@@ -2839,6 +2939,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Schnell gemacht, %lld Min."
+          }
+        }
+      }
+    },
+    "Rate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewerten"
           }
         }
       }
@@ -3363,6 +3473,16 @@
         }
       }
     },
+    "Skip this dish": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gericht ausfallen lassen"
+          }
+        }
+      }
+    },
     "Snack": {
       "localizations": {
         "de": {
@@ -3679,6 +3799,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "TikTok, Instagram, YouTube oder Webseite"
+          }
+        }
+      }
+    },
+    "Time": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uhrzeit"
           }
         }
       }

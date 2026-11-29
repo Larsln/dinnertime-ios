@@ -1,7 +1,7 @@
 import DinnertimeKit
 import SwiftUI
 
-/// A recipe with its rating at the top, its ingredients and method and the ways to change it.
+/// A recipe with its rating at the top, its ingredients and method and the ways to change it or plan it for a day.
 ///
 /// On narrow screens the ingredients and the method stand on two segments, on wide screens side by side.
 struct RecipeDetailView: View {
@@ -14,6 +14,7 @@ struct RecipeDetailView: View {
     @State private var model: RecipeDetailModel
     @State private var showsEditor = false
     @State private var confirmsDeletion = false
+    @State private var planDraft: PlanEntryDraft?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(HouseholdStore.self) private var household
@@ -38,7 +39,7 @@ struct RecipeDetailView: View {
             if isEmbedded {
                 RecipeWideLayout(model: model) {
                     HStack(spacing: 4) {
-                        RecipeActionButtons(model: model, showsEditor: $showsEditor, confirmsDeletion: $confirmsDeletion)
+                        RecipeActionButtons(model: model, showsEditor: $showsEditor, confirmsDeletion: $confirmsDeletion, onPlan: plan)
                     }
                     .labelStyle(.iconOnly)
                     .buttonStyle(.bordered)
@@ -50,6 +51,11 @@ struct RecipeDetailView: View {
         }
         .sheet(isPresented: $showsEditor) {
             RecipeEditorView(session: session, recipe: model.recipe, onSave: model.show)
+        }
+        .sheet(item: $planDraft) { draft in
+            PlanEntryForm(session: session, draft: draft) { draft in
+                await PlanModel(session: session).save(draft)
+            }
         }
         .confirmationDialog("Delete recipe", isPresented: $confirmsDeletion, titleVisibility: .visible) {
             Button("Delete", role: .destructive, action: delete)
@@ -79,8 +85,15 @@ struct RecipeDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(removing: .title)
         .toolbar {
-            RecipeDetailToolbar(model: model, showsEditor: $showsEditor, confirmsDeletion: $confirmsDeletion)
+            RecipeDetailToolbar(model: model, showsEditor: $showsEditor, confirmsDeletion: $confirmsDeletion, onPlan: plan)
         }
+    }
+
+    /// Opens the form that plans the recipe, preset with today and the household.
+    private func plan() {
+        var draft = PlanEntryDraft(day: DayDate(.now), servings: household.defaultServings, members: household.members)
+        draft.choose(model.summary)
+        planDraft = draft
     }
 
     private func delete() {

@@ -6,6 +6,7 @@ import UserNotifications
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self
+        MealCheckCenter.register()
         ImportWaitCenter.shared.resume()
         KeyboardBar.shared.install()
         return true
@@ -20,9 +21,15 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
-        let destination = ImportNotice.destination(for: response.notification.request.content.userInfo)
+        let userInfo = response.notification.request.content.userInfo
+        let destination = ImportNotice.destination(for: userInfo)
+        let check = MealCheckCenter.request(for: userInfo, action: response.actionIdentifier)
         Task { @MainActor in
-            ImportRouter.shared.destination = destination
+            if let check {
+                MealCheckRouter.shared.request = check
+            } else {
+                ImportRouter.shared.destination = destination
+            }
         }
         completionHandler()
     }

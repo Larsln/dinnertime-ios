@@ -2,6 +2,7 @@ import DinnertimeKit
 import SwiftUI
 
 /// The rows at the top of the recipes: the way to decide tonight's dinner while nothing is planned for today,
+/// the question how the meals of today were once its time has come,
 /// and the next meal to cook, with a small way to decide together even when today is planned.
 struct TodayPanel: View {
     let model: TodayModel
@@ -16,6 +17,14 @@ struct TodayPanel: View {
         if showsPrompt {
             DinnerPrompt(round: model.dinner.round, phase: model.dinner.phase, isOnline: offline.isOnline, onOpen: onDecide)
                 .todayRow()
+        }
+        ForEach(model.mealsToCheck) { entry in
+            MealCheckCard(entry: entry) {
+                model.mealCheck = MealCheckPresentation(entry: entry, kind: .rate)
+            } onNotCooked: {
+                model.mealCheck = MealCheckPresentation(entry: entry, kind: .notCooked)
+            }
+            .todayRow()
         }
         if let entry = model.upNext {
             Button {

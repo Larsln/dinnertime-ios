@@ -85,6 +85,7 @@ struct RecipeListView: View {
                 await model.reload()
             }
             .keepsTodayCurrent(today)
+            .answersMealChecks(today)
             .task(id: router.destination) {
                 await follow(router.destination)
             }
