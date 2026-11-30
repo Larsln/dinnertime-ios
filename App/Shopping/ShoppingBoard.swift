@@ -73,8 +73,10 @@ struct ShoppingBoard: View {
             LazyVGrid(columns: sizeClass == .regular ? Self.wideColumns : Self.columns, alignment: .leading, spacing: Self.spacing) {
                 ForEach(items) { item in
                     ShoppingTile(item: item, isSelected: sizeClass == .regular && item.id == selectedID) {
-                        Task {
-                            await model.toggle(item)
+                        if item.asksKind {
+                            showDetails(of: item)
+                        } else {
+                            run { await model.toggle(item) }
                         }
                     } onShowDetails: {
                         showDetails(of: item)
@@ -115,7 +117,9 @@ struct ShoppingBoard: View {
                 }
             },
             saveQuantity: { quantity in run { await model.setQuantity(quantity, of: item) } },
-            setSkipped: { skipped in run { await model.setSkipped(skipped, item) } },
+            check: { kind in run { await model.check(item, as: kind) } },
+            reopen: { run { await model.toggle(item) } },
+            skip: { run { await model.setSkipped(true, item) } },
             substitute: { choice in run { await model.substitute(choice, for: item) } }
         )
     }

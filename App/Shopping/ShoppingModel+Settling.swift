@@ -1,8 +1,16 @@
 import DinnertimeKit
 import Foundation
 
-/// Settling items without buying their product: skipping them and buying something else instead.
+/// Settling items in another way than by a plain tap: with the kind that was taken, by skipping them or by buying something else instead.
 extension ShoppingModel {
+    /// Checks an item off with the kind of its generic product that was taken; `nil` leaves the kind open.
+    func check(_ item: ShoppingListItem, as kind: ShoppingListItem.Kind?) async {
+        var optimistic = item
+        optimistic.checkedAt = .now
+        optimistic.bought = kind
+        await settle(item, showing: optimistic, with: ShoppingEndpoints.setChecked(true, itemID: item.id, boughtProductID: kind?.productID))
+    }
+
     /// Strikes an item off the list without buying it, or opens it again.
     ///
     /// A skipped item adds nothing to the pantry and does not come back when the list is refreshed.

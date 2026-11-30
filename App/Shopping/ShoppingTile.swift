@@ -4,8 +4,9 @@ import SwiftUI
 /// A square tile of the shopping list: a line icon, the product's name and a short amount, followed by the names
 /// of the products bought as it, so whoever shops sees the nuance and decides what to take.
 ///
-/// Tapping it checks the product off or brings it back; a short long press opens the details, which also
-/// offer to skip it or to note a substitute. A skipped tile shows a crossed circle instead of a check.
+/// Tapping it checks the product off or brings it back; a generic product opens its details instead, which ask
+/// for the kind that was taken. A short long press opens the details of any tile, where it is settled in every
+/// other way too. A skipped tile shows a crossed circle instead of a check.
 /// A small mark in the corner tells that the product carries a note or a shop that sells it.
 struct ShoppingTile: View {
     let item: ShoppingListItem
@@ -42,12 +43,15 @@ struct ShoppingTile: View {
         }
     }
 
-    /// How a settled item ended when its product was not bought: skipped, or replaced by something else.
+    /// How a settled item ended when that is not plain from its name: skipped, replaced by something else, or bought as one kind.
     private var outcome: Text? {
         if item.isSkipped {
             return Text("not bought")
         }
-        return item.substitute.map { Text("instead: \($0.name)") }
+        if let substitute = item.substitute {
+            return Text("instead: \(substitute.name)")
+        }
+        return item.bought.map { Text(verbatim: $0.name) }
     }
 
     var body: some View {

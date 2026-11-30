@@ -47,6 +47,8 @@ public protocol ShoppingAmounts {
 /// carry free text. Items without a product carry no amounts. Products bought as the item's product
 /// share the item as its variants, each with amounts of its own.
 ///
+/// The item of a generic product lists its kinds, and is checked off with the one that was taken.
+///
 /// An item is settled by checking it off or by skipping it. A skipped one is not bought at all, and one
 /// checked off with a substitute was replaced by something else.
 public struct ShoppingListItem: Decodable, Hashable, Identifiable, Sendable, ShoppingAmounts {
@@ -74,6 +76,10 @@ public struct ShoppingListItem: Decodable, Hashable, Identifiable, Sendable, Sho
     public var skippedAt: Date?
     /// What was bought in place of the item's product.
     public var substitute: Substitute?
+    /// The kind of the item's generic product that was taken.
+    public var bought: Kind?
+    /// The kinds of the item's generic product to choose from; empty for any other product.
+    public let choices: [Kind]
     public var product: Product?
 
     /// Whether the item was checked off.
@@ -91,6 +97,11 @@ public struct ShoppingListItem: Decodable, Hashable, Identifiable, Sendable, Sho
         isChecked || isSkipped
     }
 
+    /// Whether checking the item off asks which kind of its generic product was taken.
+    public var asksKind: Bool {
+        !isSettled && !choices.isEmpty
+    }
+
     /// Whether the item's product itself is needed, not only its variants.
     public var hasOwnAmounts: Bool {
         purchaseAmount != nil || neededAmount != nil || !extraAmounts.isEmpty
@@ -104,7 +115,7 @@ public struct ShoppingListItem: Decodable, Hashable, Identifiable, Sendable, Sho
 
     private enum CodingKeys: String, CodingKey {
         case id, label, quantity, isManual, neededAmount, purchaseAmount, packages, extraAmounts
-        case leftoverAmount, wastedAmount, uses, isApproximate, variants, checkedAt, skippedAt, substitute, product
+        case leftoverAmount, wastedAmount, uses, isApproximate, variants, checkedAt, skippedAt, substitute, bought, choices, product
     }
 
     public init(from decoder: any Decoder) throws {
@@ -125,6 +136,8 @@ public struct ShoppingListItem: Decodable, Hashable, Identifiable, Sendable, Sho
         checkedAt = try container.decodeIfPresent(Date.self, forKey: .checkedAt)
         skippedAt = try container.decodeIfPresent(Date.self, forKey: .skippedAt)
         substitute = try container.decodeIfPresent(Substitute.self, forKey: .substitute)
+        bought = try container.decodeIfPresent(Kind.self, forKey: .bought)
+        choices = try container.decodeIfPresent([Kind].self, forKey: .choices) ?? []
         product = try container.decodeIfPresent(Product.self, forKey: .product)
     }
 }

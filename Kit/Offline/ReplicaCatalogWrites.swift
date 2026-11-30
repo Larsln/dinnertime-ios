@@ -43,6 +43,11 @@ extension Replica {
                 product["buy_as_id"] = target?.recordID ?? NSNull()
                 product["buy_as"] = target.map { ["id": $0.recordID ?? 0, "name": $0["name"] ?? ""] } ?? NSNull()
             }
+            if let generic = request.body["generic_id"] {
+                let target = (generic as? Int).flatMap { record(.products, $0) }
+                product["generic_id"] = target?.recordID ?? NSNull()
+                product["generic"] = target.map { ["id": $0.recordID ?? 0, "name": $0["name"] ?? ""] } ?? NSNull()
+            }
         } else if request.matches(.post, "products", "*", "confirm") {
             product["status"] = "confirmed"
             product["conversions"] = (product["conversions"] as? [JSONObject] ?? []).map { $0.merging(["status": "confirmed"]) { _, new in new } }

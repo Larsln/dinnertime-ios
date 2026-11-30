@@ -30,6 +30,7 @@ struct ProductRow: View {
     private var details: String {
         let section = product.storeSection?.name ?? String(localized: "No section")
         let buyAs = product.buyAs.map { String(localized: "bought as \($0.name)") }
-        return ([section] + (product.aliases ?? []) + [buyAs].compactMap(\.self)).joined(separator: " · ")
+        let generic = product.generic.map { String(localized: "kind of \($0.name)") }
+        return ([section] + (product.aliases ?? []) + [generic, buyAs].compactMap(\.self)).joined(separator: " · ")
     }
 }

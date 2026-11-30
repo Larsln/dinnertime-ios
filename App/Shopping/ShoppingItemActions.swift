@@ -14,8 +14,12 @@ struct ShoppingItemActions {
     var saveNote: (String?) -> Void
     /// Stores how much to buy of a manual item; `nil` takes the quantity off.
     var saveQuantity: (String?) -> Void
-    /// Strikes the item off the list without buying it, or opens it again.
-    var setSkipped: (Bool) -> Void
+    /// Checks the item off, with the kind of its generic product that was taken if one is named.
+    var check: (ShoppingListItem.Kind?) -> Void
+    /// Opens a settled item again.
+    var reopen: () -> Void
+    /// Strikes the item off the list without buying it.
+    var skip: () -> Void
     /// Checks the item off with what was bought in its place.
     var substitute: (SubstituteChoice) -> Void
 
@@ -25,7 +29,9 @@ struct ShoppingItemActions {
             delete: delete.map { delete in { delete(); finish() } },
             saveNote: saveNote,
             saveQuantity: saveQuantity,
-            setSkipped: { setSkipped($0); finish() },
+            check: { check($0); finish() },
+            reopen: { reopen(); finish() },
+            skip: { skip(); finish() },
             substitute: { substitute($0); finish() }
         )
     }

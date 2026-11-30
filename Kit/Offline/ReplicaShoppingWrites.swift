@@ -40,7 +40,8 @@ extension Replica {
 
     /// Checks an item off or on, skips it or opens it again, names its substitute, renames it or says how much to buy, the way the server does.
     ///
-    /// A substitute given as text names the product of that name, if there is one. An item that is not checked off forgets its substitute.
+    /// A substitute given as text names the product of that name, if there is one. An item that is not checked off forgets its substitute
+    /// and the kind that was taken.
     private func settle(_ item: inout JSONObject, as body: JSONObject, now: Date) {
         if let checked = body["checked"] as? Bool {
             item["checked_at"] = checked ? JSONValue.timestamp(now) : NSNull()
@@ -60,8 +61,12 @@ extension Replica {
             let name = product?["name"] as? String ?? label
             item["substitute"] = name.map { ["product_id": product?.recordID ?? NSNull(), "name": $0] as JSONObject } ?? NSNull()
         }
+        if let kind = (body["bought_product_id"] as? Int).flatMap({ record(.products, $0) }) {
+            item["bought"] = ["product_id": kind.recordID ?? 0, "name": kind["name"] ?? ""] as JSONObject
+        }
         if item["checked_at"] == nil || item["checked_at"] is NSNull {
             item["substitute"] = NSNull()
+            item["bought"] = NSNull()
         }
     }
 
@@ -85,6 +90,7 @@ extension Replica {
             items[known]["checked_at"] = NSNull()
             items[known]["skipped_at"] = NSNull()
             items[known]["substitute"] = NSNull()
+            items[known]["bought"] = NSNull()
             if let quantity {
                 items[known]["quantity"] = quantity
             }
@@ -137,7 +143,8 @@ extension Replica {
             "id": makeTemporaryID(), "label": label ?? (product == nil ? "" : NSNull()), "quantity": quantity ?? NSNull(), "is_manual": true,
             "needed_amount": NSNull(), "purchase_amount": NSNull(), "packages": [JSONObject](), "leftover_amount": 0,
             "wasted_amount": 0, "uses": [JSONObject](), "is_approximate": false, "extra_amounts": [JSONObject](),
-            "checked_at": NSNull(), "skipped_at": NSNull(), "substitute": NSNull(), "product": product ?? NSNull(), "creation_key": creationKey,
+            "checked_at": NSNull(), "skipped_at": NSNull(), "substitute": NSNull(), "bought": NSNull(), "choices": [JSONObject](),
+            "product": product ?? NSNull(), "creation_key": creationKey,
         ]
     }
 

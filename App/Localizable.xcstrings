@@ -393,6 +393,16 @@
         }
       }
     },
+    "A substitute and not buying it keep this product out of the pantry.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Ersatz oder ohne Kauf kommt dieses Produkt nicht in den Vorrat."
+          }
+        }
+      }
+    },
     "Account": {
       "localizations": {
         "de": {
@@ -713,6 +723,16 @@
         }
       }
     },
+    "Any kind": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egal welche Sorte"
+          }
+        }
+      }
+    },
     "As an ingredient of other dishes": {
       "localizations": {
         "de": {
@@ -779,6 +799,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sagt beide Ja oder Nein zu ein paar Rezepten. Das erste, das beiden gefällt, gibt es heute."
+          }
+        }
+      }
+    },
+    "Bought": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gekauft"
           }
         }
       }
@@ -1803,6 +1833,16 @@
         }
       }
     },
+    "Kind of": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorte von"
+          }
+        }
+      }
+    },
     "Kind of side": {
       "localizations": {
         "de": {
@@ -2103,16 +2143,6 @@
         }
       }
     },
-    "Neither adds this product to the pantry.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beides bringt dieses Produkt nicht in den Vorrat."
-          }
-        }
-      }
-    },
     "New ingredient": {
       "localizations": {
         "de": {
@@ -2293,6 +2323,16 @@
         }
       }
     },
+    "No longer a kind": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Sorte mehr"
+          }
+        }
+      }
+    },
     "No matching icon.": {
       "localizations": {
         "de": {
@@ -2389,6 +2429,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keine Utensilien"
+          }
+        }
+      }
+    },
+    "Not a kind": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Sorte"
           }
         }
       }
@@ -2599,6 +2649,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öffnen"
+          }
+        }
+      }
+    },
+    "Open again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wieder öffnen"
           }
         }
       }
@@ -3513,6 +3573,16 @@
         }
       }
     },
+    "Something else…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etwas anderes…"
+          }
+        }
+      }
+    },
     "Something went wrong": {
       "localizations": {
         "de": {
@@ -3599,6 +3669,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Läden entstehen hier oder wenn du notierst, wo es ein Produkt gibt."
+          }
+        }
+      }
+    },
+    "Such as red onion as a kind of onion. A recipe that only asks for onion is content with any kind. When the plan needs both, the kind is bought for both.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Beispiel rote Zwiebel als Sorte von Zwiebel. Braucht ein Rezept nur „Zwiebel“, reicht jede Sorte. Stehen beide im Plan, wird die Sorte für beides gekauft."
           }
         }
       }
@@ -4203,6 +4283,16 @@
         }
       }
     },
+    "What did you buy?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was hast du gekauft?"
+          }
+        }
+      }
+    },
     "What do we eat tonight?": {
       "localizations": {
         "de": {
@@ -4419,6 +4509,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "statt dessen: %@"
+          }
+        }
+      }
+    },
+    "kind of %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorte von %@"
           }
         }
       }

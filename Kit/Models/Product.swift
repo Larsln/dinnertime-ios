@@ -33,6 +33,8 @@ public struct Product: Decodable, Hashable, Identifiable, Sendable {
     public var note: String?
     /// The product this one is bought as: it shares that product's entry on the shopping list.
     public let buyAs: ProductReference?
+    /// The generic product this one is a kind of, as red onion is of onion.
+    public let generic: ProductReference?
     public let status: ReviewStatus
     public let enrichedAt: Date?
     public let recipeCount: Int?
@@ -43,7 +45,7 @@ public struct Product: Decodable, Hashable, Identifiable, Sendable {
     public var offers: [ProductOffer]
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, pluralName, icon, baseUnit, isPantryStaple, shelfLifeOpenedDays, note, buyAs, status
+        case id, name, pluralName, icon, baseUnit, isPantryStaple, shelfLifeOpenedDays, note, buyAs, generic, status
         case enrichedAt, recipeCount, storeSection, aliases, conversions, offers
     }
 
@@ -58,6 +60,7 @@ public struct Product: Decodable, Hashable, Identifiable, Sendable {
         shelfLifeOpenedDays = try container.decodeIfPresent(Int.self, forKey: .shelfLifeOpenedDays)
         note = try container.decodeIfPresent(String.self, forKey: .note)
         buyAs = try container.decodeIfPresent(ProductReference.self, forKey: .buyAs)
+        generic = try container.decodeIfPresent(ProductReference.self, forKey: .generic)
         status = try container.decode(ReviewStatus.self, forKey: .status)
         enrichedAt = try container.decodeIfPresent(Date.self, forKey: .enrichedAt)
         recipeCount = try container.decodeIfPresent(Int.self, forKey: .recipeCount)

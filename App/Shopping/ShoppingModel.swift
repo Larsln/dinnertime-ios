@@ -131,6 +131,7 @@ final class ShoppingModel: ErrorReporting {
         var optimistic = item
         optimistic.checkedAt = checked ? .now : nil
         optimistic.substitute = checked ? optimistic.substitute : nil
+        optimistic.bought = checked ? optimistic.bought : nil
         replace(optimistic)
         do {
             replace(try await session.send(ShoppingEndpoints.setChecked(checked, itemID: item.id)))

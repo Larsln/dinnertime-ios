@@ -86,4 +86,30 @@ extension ShoppingListItem {
             case productID = "productId"
         }
     }
+
+    /// A kind of the item's generic product: one to choose from, or the one that was taken.
+    public struct Kind: Decodable, Hashable, Identifiable, Sendable {
+        public let productID: Int
+        public let name: String
+
+        public var id: Int {
+            productID
+        }
+
+        public init(productID: Int, name: String) {
+            self.productID = productID
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name
+            case productID = "productId"
+        }
+
+        public init(from decoder: any Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            productID = try container.decode(Int.self, forKey: .productID)
+            name = try container.decodeIfPresent(String.self, forKey: .name) ?? ""
+        }
+    }
 }

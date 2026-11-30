@@ -271,6 +271,7 @@
 		8E270D8CF5D92576CFB0E4EE /* AppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02158CDAA035E830B4F5BFEA /* AppConfiguration.swift */; };
 		8EBE5623D9F152B58B709F02 /* ReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B022A072DA6A3BE0B0168C3 /* ReviewView.swift */; };
 		90C4A1DE75C14504F7DBB056 /* StepText.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9F1314C780FB5585ECD0182 /* StepText.swift */; };
+		90E5444288E4355A7086ACC5 /* ProductGenericSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67A620D0B25B7830C2B31B81 /* ProductGenericSection.swift */; };
 		9106EBFC4C60DFD099A6DC7D /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25F1EC53AD3FB3F391013F3C /* ShareViewController.swift */; };
 		911D61EC4C34ED9E83A05C35 /* RequestBuilderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 797A7D8EA87D3C83210C1BE0 /* RequestBuilderTests.swift */; };
 		913577361C8B5172839337FD /* RecipePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 057FB2985EBF1E47BBE86E86 /* RecipePickerView.swift */; };
@@ -281,6 +282,7 @@
 		956DCBABB29A05F5E16F6A0C /* StepTextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 706EA9596037F939A75DDDBF /* StepTextTests.swift */; };
 		9574F2C651CD397E44BD443E /* BricolageGrotesque-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 58E924DF8F6B5920E167A976 /* BricolageGrotesque-OFL.txt */; };
 		9584E76528C6B9F807D3A6A3 /* PlanSides.swift in Sources */ = {isa = PBXBuildFile; fileRef = C89E04BA157F7D6558C338A3 /* PlanSides.swift */; };
+		962D143F75834989708BBA62 /* ShoppingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470730FE6D17C5A354D1F0E8 /* ShoppingTests.swift */; };
 		9642558391FFA812F344EB46 /* RecipeYieldSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9735FAA6EDD7BE69C148BEA5 /* RecipeYieldSection.swift */; };
 		964E83EA9482FBD9BD54C61B /* SidePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0630435CB8FCD863211B498D /* SidePickerView.swift */; };
 		969068D12191E928451DE8C6 /* Brand.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DC454A4BE4E595DD68156241 /* Brand.xcassets */; };
@@ -684,6 +686,7 @@
 		4666C5911BEC8DFC2E97C411 /* ReviewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewModel.swift; sourceTree = "<group>"; };
 		469ED195F75BCC985B6DE83B /* ReplicaRecipeFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplicaRecipeFilter.swift; sourceTree = "<group>"; };
 		46B4808DB0CDB7C386C67A31 /* MealCheckPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealCheckPresentation.swift; sourceTree = "<group>"; };
+		470730FE6D17C5A354D1F0E8 /* ShoppingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingTests.swift; sourceTree = "<group>"; };
 		48D66FA2CDFD77C11C526375 /* SideSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideSupport.swift; sourceTree = "<group>"; };
 		49A9DB454B8477AC289982FB /* OutboxTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutboxTests.swift; sourceTree = "<group>"; };
 		49E25D2CD1155C8F09921D85 /* AmountField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmountField.swift; sourceTree = "<group>"; };
@@ -738,6 +741,7 @@
 		64FA5C90881F3F86D88AA868 /* Dinnertime.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Dinnertime.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		65A9F9A312913273B0E65FD6 /* StarScale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarScale.swift; sourceTree = "<group>"; };
 		665CE9668BEED5B5530D99FB /* DinnerRound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DinnerRound.swift; sourceTree = "<group>"; };
+		67A620D0B25B7830C2B31B81 /* ProductGenericSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductGenericSection.swift; sourceTree = "<group>"; };
 		67BC7191463B694AE0581335 /* ReorderHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReorderHeader.swift; sourceTree = "<group>"; };
 		67D9EB29A2AD8CC52A5133F7 /* RecipeCoverSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeCoverSection.swift; sourceTree = "<group>"; };
 		6805F6B0D8CE4626463A7D39 /* DishCount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DishCount.swift; sourceTree = "<group>"; };
@@ -1740,6 +1744,7 @@
 				D9CB9F256E75E0CCE4A1D21F /* ProductEditorModel.swift */,
 				454EA82BC387C729CBECB7D8 /* ProductEditorView.swift */,
 				8A3592F3D2B6C56371D6CED4 /* ProductFactsSection.swift */,
+				67A620D0B25B7830C2B31B81 /* ProductGenericSection.swift */,
 				B99F0B085EB00B94159E5A49 /* ProductNoteField.swift */,
 				16AAFDFD0B417F0480CDE312 /* ProductOfferEntry.swift */,
 				AA21FDE7792056FDC7E4B11D /* ProductOffersModel.swift */,
@@ -1844,6 +1849,7 @@
 			children = (
 				4FBC9B43D79EC3E54F00B6D8 /* PlanTests.swift */,
 				F4596F4A4F1B0571933FCC1B /* ShareExtensionTests.swift */,
+				470730FE6D17C5A354D1F0E8 /* ShoppingTests.swift */,
 				6AB03B641124FB6F60A6F35E /* TestAccount.swift */,
 				FF9A57371551148EE233FA3B /* WalkthroughTests.swift */,
 			);
@@ -2233,6 +2239,7 @@
 				4FFE9A5364AE88548F194E62 /* ProductEditorModel.swift in Sources */,
 				5C5374F4BD2E9722B1AB3D10 /* ProductEditorView.swift in Sources */,
 				AC4B6BA4697A89E01A92A86A /* ProductFactsSection.swift in Sources */,
+				90E5444288E4355A7086ACC5 /* ProductGenericSection.swift in Sources */,
 				EB772ACDFFF903B907DB85B8 /* ProductIcon.swift in Sources */,
 				B849B2278BFD11121B2352F9 /* ProductNoteField.swift in Sources */,
 				F7985F0D0AB56267C647ABB5 /* ProductOfferEntry.swift in Sources */,
@@ -2563,6 +2570,7 @@
 			files = (
 				B2ACA6CF85B4D788FFEFE1E8 /* PlanTests.swift in Sources */,
 				36A905D9C35516DB0C2E70D4 /* ShareExtensionTests.swift in Sources */,
+				962D143F75834989708BBA62 /* ShoppingTests.swift in Sources */,
 				E67DAE8510791A7B8D3E4470 /* TestAccount.swift in Sources */,
 				8B6B4B5C899868713307D5F6 /* WalkthroughTests.swift in Sources */,
 			);

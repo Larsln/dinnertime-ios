@@ -1,9 +1,10 @@
 import DinnertimeKit
 import SwiftUI
 
-/// What stands behind a position of the shopping list: need, leftovers, spoilage, the recipes that use it,
-/// the same for every product bought as it, the shops and the note of its product, and the ways to settle it
-/// without buying it.
+/// Everything about a position of the shopping list, the ways to settle it first: bought, with the kind that
+/// was taken of a generic product, replaced or not bought. Below stands what is behind it: need, leftovers,
+/// spoilage, the recipes that use it, the same for every product bought as it, and the shops and the note of
+/// its product.
 ///
 /// A manual item says how much to buy of it in a field. That and the note are stored when they are submitted
 /// and when the list goes away.
@@ -33,6 +34,7 @@ struct ShoppingItemDetailsList: View {
 
     var body: some View {
         PaperList {
+            ShoppingSettleSection(session: session, item: item, actions: actions)
             if item.isManual {
                 Section("Amount") {
                     TextField("e.g. 3 or 500 g", text: $quantity)
@@ -61,7 +63,6 @@ struct ShoppingItemDetailsList: View {
                     uses(of: variant, unit: variant.baseUnit)
                 }
             }
-            ShoppingSettleSection(session: session, item: item, actions: actions)
             if let product = item.product, let offers {
                 ProductOffersSection(model: offers, unit: product.baseUnit)
             }

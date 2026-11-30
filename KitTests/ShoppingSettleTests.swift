@@ -2,7 +2,8 @@ import Foundation
 import Testing
 @testable import DinnertimeKit
 
-/// Shopping items that are settled without buying their product: skipped ones and those replaced by a substitute.
+/// Shopping items that are settled in another way than by a plain check: skipped ones, those replaced by a substitute
+/// and generic ones checked off as the kind that was taken.
 struct ShoppingSettleTests {
     private let builder = RequestBuilder(
         baseURL: ServerAddress.apiBaseURL(for: URL(string: "https://meals.example.org")!),
@@ -76,5 +77,27 @@ struct ShoppingSettleTests {
 
         let opened = try #require(await store.answer(ShoppingEndpoints.setChecked(false, itemID: item.id))).response
         #expect(!opened.isChecked && opened.substitute == nil)
+    }
+
+    @Test func aGenericItemListsItsKindsAndRemembersTheOneTaken() throws {
+        let open = try item(#""checked_at": null, "bought": null, "choices": [{"product_id": 4, "name": "Red onion"}]"#)
+        let taken = try item(#""checked_at": "2026-11-25T10:00:00.000000Z", "bought": {"product_id": 4, "name": "Red onion"}, "choices": [{"product_id": 4, "name": "Red onion"}]"#)
+
+        #expect(open.asksKind && open.choices == [.init(productID: 4, name: "Red onion")])
+        #expect(!taken.asksKind && taken.bought == .init(productID: 4, name: "Red onion"))
+        #expect(try body(of: ShoppingEndpoints.setChecked(true, itemID: 7, boughtProductID: 4)) == ["checked": true, "bought_product_id": 4])
+        #expect(try body(of: ShoppingEndpoints.setChecked(true, itemID: 7)) == ["checked": true])
+    }
+
+    @Test func theKindTakenIsNamedOfflineAndForgottenWhenTheItemOpens() async throws {
+        let store = try await OfflineSupport.syncedStore()
+        let item = try await openItem(in: store)
+        let kind = try #require(await store.answer(ProductEndpoints.detail(id: 95))).response
+
+        let checked = try #require(await store.answer(ShoppingEndpoints.setChecked(true, itemID: item.id, boughtProductID: kind.id))).response
+        #expect(checked.isChecked && checked.bought == .init(productID: kind.id, name: kind.name))
+
+        let opened = try #require(await store.answer(ShoppingEndpoints.setChecked(false, itemID: item.id))).response
+        #expect(!opened.isChecked && opened.bought == nil)
     }
 }

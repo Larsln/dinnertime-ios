@@ -36,6 +36,8 @@ struct ProductDraft {
     var note: String
     /// The product this one is bought as; `nil` to buy it as itself.
     var buyAs: ProductReference?
+    /// The generic product this one is a kind of; `nil` for none.
+    var generic: ProductReference?
     var conversions: [Conversion]
 
     init(_ product: Product) {
@@ -47,6 +49,7 @@ struct ProductDraft {
         shelfLife = product.shelfLifeOpenedDays
         note = product.note ?? ""
         buyAs = product.buyAs
+        generic = product.generic
         conversions = (product.conversions ?? []).map { Conversion(unit: $0.unit, amount: $0.amountInBase, isConvertible: $0.amountInBase != nil) }
     }
 
@@ -65,7 +68,8 @@ struct ProductDraft {
             isPantryStaple: isPantryStaple,
             shelfLifeOpenedDays: shelfLife,
             note: Product.storedNote(note),
-            buyAsID: buyAs?.id
+            buyAsID: buyAs?.id,
+            genericID: generic?.id
         )
     }
 }

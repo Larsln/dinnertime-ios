@@ -23,6 +23,7 @@ public enum ShoppingEndpoints {
 
     private struct CheckedBody: Encodable {
         let checked: Bool
+        var boughtProductId: Int?
     }
 
     private struct SkippedBody: Encodable {
@@ -70,8 +71,10 @@ public enum ShoppingEndpoints {
     }
 
     /// `PATCH /shopping-list-items/{id}`: checks an item off or on again.
-    public static func setChecked(_ checked: Bool, itemID: Int) -> Endpoint<ShoppingListItem> {
-        .resource(.patch, "shopping-list-items/\(itemID)", body: CheckedBody(checked: checked))
+    ///
+    /// `boughtProductID` names the kind that was taken of the item's generic product.
+    public static func setChecked(_ checked: Bool, itemID: Int, boughtProductID: Int? = nil) -> Endpoint<ShoppingListItem> {
+        .resource(.patch, "shopping-list-items/\(itemID)", body: CheckedBody(checked: checked, boughtProductId: boughtProductID))
     }
 
     /// `PATCH /shopping-list-items/{id}`: strikes an item off the list without buying it, or opens it again.
