@@ -39,6 +39,11 @@ struct MainTabView: View {
                 await realtime.run()
             }
         }
+        .task(id: scenePhase == .active) {
+            if scenePhase == .active {
+                await offline.keepFresh()
+            }
+        }
         .alert("Not saved", isPresented: rejectionIsPresented) {
             Button("OK", role: .cancel) {}
         } message: {

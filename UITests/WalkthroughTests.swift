@@ -20,9 +20,9 @@ final class WalkthroughTests: XCTestCase {
     }
 
     func testSignInAndVisitEveryTab() throws {
-        let account = try Account.fromEnvironment()
+        let account = try TestAccount.fromEnvironment()
 
-        signInIfNeeded(with: account)
+        account.signInIfNeeded(to: app, record: record)
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: Self.timeout), "Tab bar did not appear after sign-in")
 
         for tab in Self.tabs {
@@ -33,9 +33,9 @@ final class WalkthroughTests: XCTestCase {
     }
 
     func testOpenFirstRecipe() throws {
-        let account = try Account.fromEnvironment()
+        let account = try TestAccount.fromEnvironment()
 
-        signInIfNeeded(with: account)
+        account.signInIfNeeded(to: app, record: record)
         app.tabBars.buttons["Recipes"].tap()
 
         XCTAssertTrue(app.collectionViews.cells.firstMatch.waitForExistence(timeout: Self.timeout), "The recipe list is empty")
@@ -67,9 +67,9 @@ final class WalkthroughTests: XCTestCase {
     }
 
     func testOpenImports() throws {
-        let account = try Account.fromEnvironment()
+        let account = try TestAccount.fromEnvironment()
 
-        signInIfNeeded(with: account)
+        account.signInIfNeeded(to: app, record: record)
         app.tabBars.buttons["Recipes"].tap()
         app.buttons["Import"].firstMatch.tap()
 
@@ -80,9 +80,9 @@ final class WalkthroughTests: XCTestCase {
     }
 
     func testSwitchProductLists() throws {
-        let account = try Account.fromEnvironment()
+        let account = try TestAccount.fromEnvironment()
 
-        signInIfNeeded(with: account)
+        account.signInIfNeeded(to: app, record: record)
         app.tabBars.buttons["Products"].tap()
 
         for list in ["All", "Tools", "Stores"] {
@@ -94,9 +94,9 @@ final class WalkthroughTests: XCTestCase {
     }
 
     func testOpenShoppingItemDetails() throws {
-        let account = try Account.fromEnvironment()
+        let account = try TestAccount.fromEnvironment()
 
-        signInIfNeeded(with: account)
+        account.signInIfNeeded(to: app, record: record)
         app.tabBars.buttons["Shopping"].tap()
         waitUntilLoaded()
 
@@ -136,9 +136,9 @@ final class WalkthroughTests: XCTestCase {
     }
 
     func testOpenProductEditor() throws {
-        let account = try Account.fromEnvironment()
+        let account = try TestAccount.fromEnvironment()
 
-        signInIfNeeded(with: account)
+        account.signInIfNeeded(to: app, record: record)
         app.tabBars.buttons["Products"].tap()
         waitUntilLoaded()
 
@@ -171,38 +171,6 @@ final class WalkthroughTests: XCTestCase {
         app.navigationBars.buttons.firstMatch.tap()
     }
 
-    private func signInIfNeeded(with account: Account) {
-        let address = app.textFields["server-address"]
-        let username = app.textFields["username"]
-
-        if address.waitForExistence(timeout: 5) {
-            address.tap()
-            address.typeText(account.server)
-            app.buttons["Connect"].tap()
-            allowLocalNetworkAccess()
-            record("Server setup")
-        }
-
-        if username.waitForExistence(timeout: Self.timeout) {
-            username.tap()
-            username.typeText(account.username)
-            app.secureTextFields["password"].tap()
-            app.secureTextFields["password"].typeText(account.password)
-            record("Sign in")
-            app.buttons["Sign in"].tap()
-        }
-    }
-
-    /// Confirms the system prompt that appears on the first request to a server in the home network.
-    private func allowLocalNetworkAccess() {
-        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let allow = springboard.alerts.buttons["Allow"]
-
-        if allow.waitForExistence(timeout: 5) {
-            allow.tap()
-        }
-    }
-
     private func waitUntilLoaded() {
         let spinner = app.activityIndicators.firstMatch
         let finished = NSPredicate(format: "exists == false")
@@ -215,27 +183,5 @@ final class WalkthroughTests: XCTestCase {
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
-    }
-}
-
-/// Server and credentials the walkthrough signs in with.
-private struct Account {
-    let server: String
-    let username: String
-    let password: String
-
-    /// Reads the account from the environment and skips the test when it is incomplete.
-    static func fromEnvironment() throws -> Account {
-        let environment = ProcessInfo.processInfo.environment
-
-        guard
-            let server = environment["DINNERTIME_SERVER"],
-            let username = environment["DINNERTIME_USERNAME"],
-            let password = environment["DINNERTIME_PASSWORD"]
-        else {
-            throw XCTSkip("Set DINNERTIME_SERVER, DINNERTIME_USERNAME and DINNERTIME_PASSWORD to run the walkthrough.")
-        }
-
-        return Account(server: server, username: username, password: password)
     }
 }

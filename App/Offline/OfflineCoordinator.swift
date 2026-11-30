@@ -36,6 +36,8 @@ final class OfflineCoordinator {
     var credentials: Credentials?
     var isRefreshing = false
     var wantsAnotherRefresh = false
+    var imageFetch: Task<Void, Never>?
+    var wantsAnotherImageFetch = false
     var failures = 0
     var retry: Task<Void, Never>?
     var hasNetwork = true
@@ -73,6 +75,8 @@ final class OfflineCoordinator {
     /// Forgets everything of the signed-in user: the copy, the queue, the images and the secret of the household.
     func wipe() async {
         retry?.cancel()
+        imageFetch?.cancel()
+        imageFetch = nil
         stopSharingShoppingList()
         credentials = nil
         await store.wipe()

@@ -4,6 +4,8 @@ import DinnertimeKit
 /// Bringing the local copy and the server in step: sending the queue, repairs, the feed, waiting links and images.
 extension OfflineCoordinator {
     private static let notFoundStatus = 404
+    /// Seconds between two refreshes that nothing asked for.
+    private static let freshnessInterval = 30
 
     /// Refreshes soon without making the caller wait.
     func refreshSoon() {
@@ -49,7 +51,7 @@ extension OfflineCoordinator {
             markReachable()
             firstSyncFailed = false
             await submitLinks(client)
-            await fetchImages()
+            fetchImagesSoon()
         } catch {
             firstSyncFailed = !hasSynced
             ErrorLog.shared.record(error, context: "Sync")
@@ -86,16 +88,15 @@ extension OfflineCoordinator {
         pendingLinks = links.links
     }
 
-    /// Downloads the covers that are not stored yet and removes those no recipe refers to any more.
-    func fetchImages() async {
-        let addresses = await store.imageAddresses
-        images.prune(keeping: addresses)
-        for address in addresses where !images.contains(address) {
-            guard let url = URL(string: address), url.scheme != nil, let (data, response) = try? await URLSession.shared.data(from: url) else {
-                continue
-            }
-            if (response as? HTTPURLResponse)?.statusCode == 200 {
-                images.store(data, for: address)
+    /// Refreshes at a slow pace until the surrounding task is cancelled.
+    ///
+    /// The change events of the server are the fast way to hear of changes. This catches what they miss:
+    /// servers without them and connections that swallow them.
+    func keepFresh() async {
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .seconds(Self.freshnessInterval))
+            if !Task.isCancelled {
+                await refresh()
             }
         }
     }
