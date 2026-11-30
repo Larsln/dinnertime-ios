@@ -3,8 +3,8 @@ import SwiftUI
 
 /// The meal plan of one week on wide screens: its seven days as columns side by side, above a strip that leads to the shopping list.
 struct PlanBoard: View {
-    private static let columnSpacing: CGFloat = 10
-    private static let margin: CGFloat = 20
+    private static let columnSpacing: CGFloat = 2
+    private static let margin: CGFloat = 16
     private static let headerWidth: CGFloat = 520
 
     let session: AppSession

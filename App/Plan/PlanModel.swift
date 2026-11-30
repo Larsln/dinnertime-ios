@@ -58,9 +58,19 @@ final class PlanModel: ErrorReporting {
 
     /// Moves an entry by `days`, which may be negative.
     func move(_ entry: MealPlanEntry, by days: Int) async {
+        await move(entry, to: entry.date.adding(days: days))
+    }
+
+    /// Moves an entry to another day; its sides and what is made at home for it follow.
+    func move(_ entry: MealPlanEntry, to day: DayDate) async {
         await change {
-            _ = try await session.send(MealPlanEndpoints.update(id: entry.id, date: entry.date.adding(days: days), meal: entry.meal, recipeID: entry.recipe.id, servings: entry.servings))
+            _ = try await session.send(MealPlanEndpoints.update(id: entry.id, date: day, meal: entry.meal, recipeID: entry.recipe.id, servings: entry.servings))
         }
+    }
+
+    /// The loaded meal with the given id, for one that was dragged.
+    func meal(withID id: Int) -> MealPlanEntry? {
+        entries.meals.first { $0.id == id }
     }
 
     /// Moves every meal not cooked yet from `day` on by `days`, for when the household eats something else.

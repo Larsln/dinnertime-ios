@@ -4,6 +4,7 @@ import SwiftUI
 /// Weekday and day of the month at the left of a day of the plan; today stands on the accent.
 ///
 /// On a day that already has meals the marker carries a plus and plans another one when tapped.
+/// While a dragged meal hovers over the day the marker is outlined.
 struct PlanDayMarker: View {
     /// Width of the column the markers stand in.
     static let width: CGFloat = 44
@@ -11,6 +12,8 @@ struct PlanDayMarker: View {
     let day: DayDate
     /// Plans a meal on the day; `nil` where the row next to the marker does that.
     let onAdd: (() -> Void)?
+    /// Whether a dragged meal hovers over the day.
+    var isTargeted = false
 
     var body: some View {
         if let onAdd {
@@ -48,6 +51,12 @@ struct PlanDayMarker: View {
         .minimumScaleFactor(0.7)
         .padding(.vertical, 8)
         .frame(width: Self.width)
-        .background(isToday ? Color.accent : Color.clear, in: .tile)
+        .background(isToday ? Color.accent : isTargeted ? Color.accentSoft : Color.clear, in: .tile)
+        .overlay {
+            if isTargeted {
+                RoundedRectangle.tile
+                    .strokeBorder(.accentDeep, lineWidth: 2)
+            }
+        }
     }
 }

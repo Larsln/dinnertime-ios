@@ -54,6 +54,11 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         ITSAppUsesNonExemptEncryption: false
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: $(APP_BUNDLE_ID).plan-entry
+            UTTypeDescription: Planned meal
+            UTTypeConformsTo:
+              - public.data
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         NSLocalNetworkUsageDescription: Lets the app reach the server in your home network and share the shopping list with phones nearby.

@@ -3,7 +3,8 @@ import SwiftUI
 
 /// One day of the plan as a column: weekday and date at the top, its meals as cards below, or a dashed cell that plans one.
 ///
-/// Pressing a meal offers to change, move or remove it; the menu of the day moves the plan from that day on.
+/// Pressing a meal offers to change, move or remove it, and dragging it onto another column moves it there;
+/// the menu of the day moves the plan from that day on.
 struct PlanDayColumn: View {
     private static let cellHeight: CGFloat = 64
 
@@ -14,6 +15,9 @@ struct PlanDayColumn: View {
     /// Opens the side picker for a meal.
     let onAddSide: (MealPlanEntry) -> Void
 
+    /// Whether a dragged meal hovers over the column.
+    @State private var isTargeted = false
+
     var body: some View {
         let entries = model.entries(on: day)
         VStack(alignment: .leading, spacing: 8) {
@@ -23,6 +27,7 @@ struct PlanDayColumn: View {
                     PlanBoardCard(entry: entry, reasons: model.reasons[entry.id] ?? [], verdict: model.ownVerdict(on: entry))
                 }
                 .buttonStyle(.plain)
+                .dragsPlanEntry(entry)
                 .contextMenu {
                     PlanEntryMenu(entry: entry, model: model) {
                         onEdit(entry)
@@ -36,7 +41,12 @@ struct PlanDayColumn: View {
                 addCell
             }
         }
-        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .padding(4)
+        .background(isTargeted ? Color.accentSoft : Color.clear, in: .tile)
+        .contentShape(.tile)
+        .acceptsPlanEntries(on: day, model: model) { isTargeted = $0 }
+        .sensoryFeedback(.selection, trigger: isTargeted)
     }
 
     /// Weekday and day of the month, today on the accent; on a day with meals a plus plans another one.
