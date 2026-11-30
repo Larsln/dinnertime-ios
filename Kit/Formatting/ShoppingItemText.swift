@@ -50,8 +50,12 @@ extension ShoppingListItem {
         return purchaseText(unit: product.baseUnit, isApproximate: isApproximate, formatter: formatter)
     }
 
-    /// The short amount for a tile. An item needed only for its variants shows theirs instead.
+    /// The short amount for a tile: what was written down for a manual item, else what the plan needs.
+    /// An item needed only for its variants shows theirs instead.
     public func shortPurchaseText(formatter: AmountFormatter = AmountFormatter()) -> String? {
+        if isManual, let quantity {
+            return quantity
+        }
         guard let product else {
             return nil
         }

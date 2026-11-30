@@ -5,7 +5,8 @@ import SwiftUI
 /// the same for every product bought as it, the shops and the note of its product, and the ways to settle it
 /// without buying it.
 ///
-/// The note is stored when it is submitted and when the list goes away.
+/// A manual item says how much to buy of it in a field. That and the note are stored when they are submitted
+/// and when the list goes away.
 struct ShoppingItemDetailsList: View {
     let session: AppSession
     let item: ShoppingListItem
@@ -13,6 +14,8 @@ struct ShoppingItemDetailsList: View {
 
     @State private var note: String
     @State private var savedNote: String?
+    @State private var quantity: String
+    @State private var savedQuantity: String?
     @State private var offers: ProductOffersModel?
 
     private let formatter = AmountFormatter()
@@ -23,11 +26,20 @@ struct ShoppingItemDetailsList: View {
         self.actions = actions
         _note = State(initialValue: item.product?.note ?? "")
         _savedNote = State(initialValue: item.product?.note)
+        _quantity = State(initialValue: item.quantity ?? "")
+        _savedQuantity = State(initialValue: item.quantity)
         _offers = State(initialValue: item.product.map { ProductOffersModel(session: session, product: $0) })
     }
 
     var body: some View {
         PaperList {
+            if item.isManual {
+                Section("Amount") {
+                    TextField("e.g. 3 or 500 g", text: $quantity)
+                        .submitLabel(.done)
+                        .onSubmit(saveQuantity)
+                }
+            }
             if let purchase = item.purchaseText(formatter: formatter) {
                 Section {
                     LabeledContent("To buy", value: purchase)
@@ -70,7 +82,20 @@ struct ShoppingItemDetailsList: View {
                 }
             }
         }
-        .onDisappear(perform: saveNote)
+        .onDisappear {
+            saveNote()
+            saveQuantity()
+        }
+    }
+
+    /// Stores how much to buy if it differs from what was stored last.
+    private func saveQuantity() {
+        let edited = ShoppingQuantity.stored(quantity)
+        guard item.isManual, edited != savedQuantity else {
+            return
+        }
+        savedQuantity = edited
+        actions.saveQuantity(edited)
     }
 
     /// Stores the note if it differs from what was stored last.

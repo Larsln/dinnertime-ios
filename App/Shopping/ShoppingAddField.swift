@@ -3,6 +3,8 @@ import SwiftUI
 
 /// The field that adds to the shopping list: it searches the products while the user types
 /// and offers the matches and, below them, the typed text as it is.
+///
+/// A number in front, as in "3 Äpfel" or "500 g Mehl", says how much to buy and is left out of the search.
 struct ShoppingAddField: View {
     let model: ShoppingModel
 
@@ -14,7 +16,7 @@ struct ShoppingAddField: View {
             HStack(spacing: 8) {
                 Image(systemName: "plus")
                     .foregroundStyle(.inkMuted)
-                TextField("Add item", text: $text)
+                TextField("Add item, e.g. 3 apples", text: $text)
                     .autocorrectionDisabled()
                     .submitLabel(.done)
                     .onSubmit(addText)
@@ -68,7 +70,7 @@ struct ShoppingAddField: View {
     }
 
     private func search() async {
-        guard let typed = text.nilIfBlank else {
+        guard let typed = ShoppingQuantity.split(text).label.nilIfBlank else {
             matches = []
             return
         }
@@ -79,17 +81,18 @@ struct ShoppingAddField: View {
     }
 
     private func add(_ product: Product) {
+        let quantity = ShoppingQuantity.split(text).quantity
         clear()
         Task {
-            await model.addItem(product)
+            await model.addItem(product, quantity: quantity)
         }
     }
 
     private func addText() {
-        let label = text
+        let typed = ShoppingQuantity.split(text)
         clear()
         Task {
-            await model.addItem(label: label)
+            await model.addItem(label: typed.label, quantity: typed.quantity)
         }
     }
 

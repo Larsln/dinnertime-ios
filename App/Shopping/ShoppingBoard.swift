@@ -114,6 +114,7 @@ struct ShoppingBoard: View {
                     run { await model.setNote(note, of: product) }
                 }
             },
+            saveQuantity: { quantity in run { await model.setQuantity(quantity, of: item) } },
             setSkipped: { skipped in run { await model.setSkipped(skipped, item) } },
             substitute: { choice in run { await model.substitute(choice, for: item) } }
         )

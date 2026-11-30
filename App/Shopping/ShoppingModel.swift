@@ -58,24 +58,24 @@ final class ShoppingModel: ErrorReporting {
         }
     }
 
-    /// Adds a manual item from free text; the server links a product of that name.
-    func addItem(label: String) async {
+    /// Adds a manual item from free text, with how much to buy if that was said; the server links a product of that name.
+    func addItem(label: String, quantity: String? = nil) async {
         let label = label.trimmingCharacters(in: .whitespaces)
         guard let listID = list?.id, !label.isEmpty else {
             return
         }
         await attempt {
-            show(try await session.send(ShoppingEndpoints.addItem(label: label, listID: listID)))
+            show(try await session.send(ShoppingEndpoints.addItem(label: label, quantity: quantity, listID: listID)))
         }
     }
 
     /// Adds a product as manual item; one that is on the list already is brought back unchecked.
-    func addItem(_ product: Product) async {
+    func addItem(_ product: Product, quantity: String? = nil) async {
         guard let listID = list?.id else {
             return
         }
         await attempt {
-            show(try await session.send(ShoppingEndpoints.addItem(productID: product.id, listID: listID)))
+            show(try await session.send(ShoppingEndpoints.addItem(productID: product.id, quantity: quantity, listID: listID)))
         }
     }
 
@@ -96,6 +96,19 @@ final class ShoppingModel: ErrorReporting {
             showNote(try await session.send(ProductEndpoints.setNote(note, id: product.id)).note, ofProduct: product.id)
         } catch {
             showNote(product.note, ofProduct: product.id)
+            report(error)
+        }
+    }
+
+    /// Says how much to buy of a manual item; it shows at once and is undone if the server rejects it.
+    func setQuantity(_ quantity: String?, of item: ShoppingListItem) async {
+        var optimistic = item
+        optimistic.quantity = quantity
+        replace(optimistic)
+        do {
+            replace(try await session.send(ShoppingEndpoints.setQuantity(quantity, itemID: item.id)))
+        } catch {
+            replace(item)
             report(error)
         }
     }

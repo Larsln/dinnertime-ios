@@ -52,6 +52,8 @@ public protocol ShoppingAmounts {
 public struct ShoppingListItem: Decodable, Hashable, Identifiable, Sendable, ShoppingAmounts {
     public let id: Int
     public let label: String?
+    /// How much to buy of a manual item, as the household wrote it down.
+    public var quantity: String?
     public let isManual: Bool
     public let neededAmount: Double?
     public let purchaseAmount: Double?
@@ -101,7 +103,7 @@ public struct ShoppingListItem: Decodable, Hashable, Identifiable, Sendable, Sho
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, label, isManual, neededAmount, purchaseAmount, packages, extraAmounts
+        case id, label, quantity, isManual, neededAmount, purchaseAmount, packages, extraAmounts
         case leftoverAmount, wastedAmount, uses, isApproximate, variants, checkedAt, skippedAt, substitute, product
     }
 
@@ -109,6 +111,7 @@ public struct ShoppingListItem: Decodable, Hashable, Identifiable, Sendable, Sho
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(Int.self, forKey: .id)
         label = try container.decodeIfPresent(String.self, forKey: .label)
+        quantity = try container.decodeIfPresent(String.self, forKey: .quantity)
         isManual = try container.decode(Bool.self, forKey: .isManual)
         neededAmount = try container.decodeIfPresent(Double.self, forKey: .neededAmount)
         purchaseAmount = try container.decodeIfPresent(Double.self, forKey: .purchaseAmount)

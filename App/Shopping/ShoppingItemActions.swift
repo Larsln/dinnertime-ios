@@ -12,6 +12,8 @@ struct ShoppingItemActions {
     var delete: (() -> Void)?
     /// Stores the note of the item's product; `nil` clears it.
     var saveNote: (String?) -> Void
+    /// Stores how much to buy of a manual item; `nil` takes the quantity off.
+    var saveQuantity: (String?) -> Void
     /// Strikes the item off the list without buying it, or opens it again.
     var setSkipped: (Bool) -> Void
     /// Checks the item off with what was bought in its place.
@@ -22,6 +24,7 @@ struct ShoppingItemActions {
         ShoppingItemActions(
             delete: delete.map { delete in { delete(); finish() } },
             saveNote: saveNote,
+            saveQuantity: saveQuantity,
             setSkipped: { setSkipped($0); finish() },
             substitute: { substitute($0); finish() }
         )

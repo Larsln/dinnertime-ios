@@ -9,10 +9,16 @@ public enum ShoppingEndpoints {
 
     private struct LabelBody: Encodable {
         let label: String
+        var quantity: String?
     }
 
     private struct ProductBody: Encodable {
         let productId: Int
+        var quantity: String?
+    }
+
+    private struct QuantityBody: Encodable {
+        let quantity: String
     }
 
     private struct CheckedBody: Encodable {
@@ -46,16 +52,21 @@ public enum ShoppingEndpoints {
 
     /// `POST /shopping-lists/{id}/items`: adds a manual item from free text.
     ///
-    /// The server links a product whose name or alias equals `label`, ignoring case.
-    public static func addItem(label: String, listID: Int) -> Endpoint<ShoppingListItem> {
-        .resource(.post, "shopping-lists/\(listID)/items", body: LabelBody(label: label))
+    /// The server links a product whose name or alias equals `label`, ignoring case. `quantity` says how much to buy.
+    public static func addItem(label: String, quantity: String? = nil, listID: Int) -> Endpoint<ShoppingListItem> {
+        .resource(.post, "shopping-lists/\(listID)/items", body: LabelBody(label: label, quantity: quantity))
     }
 
     /// `POST /shopping-lists/{id}/items`: adds a product as manual item.
     ///
     /// A list that already has a manual item for the product answers with that item, unchecked.
-    public static func addItem(productID: Int, listID: Int) -> Endpoint<ShoppingListItem> {
-        .resource(.post, "shopping-lists/\(listID)/items", body: ProductBody(productId: productID))
+    public static func addItem(productID: Int, quantity: String? = nil, listID: Int) -> Endpoint<ShoppingListItem> {
+        .resource(.post, "shopping-lists/\(listID)/items", body: ProductBody(productId: productID, quantity: quantity))
+    }
+
+    /// `PATCH /shopping-list-items/{id}`: says how much to buy of a manual item; `nil` takes the quantity off.
+    public static func setQuantity(_ quantity: String?, itemID: Int) -> Endpoint<ShoppingListItem> {
+        .resource(.patch, "shopping-list-items/\(itemID)", body: QuantityBody(quantity: quantity ?? ""))
     }
 
     /// `PATCH /shopping-list-items/{id}`: checks an item off or on again.
@@ -77,7 +88,7 @@ public enum ShoppingEndpoints {
 
     /// `PATCH /shopping-list-items/{id}`: checks an item off with what was bought in its place, as free text.
     ///
-    /// The server links a product whose name or alias equals `label`, ignoring case.
+    /// The server links a product whose name or alias equals `label`, ignoring case. `quantity` says how much to buy.
     public static func substitute(label: String, itemID: Int) -> Endpoint<ShoppingListItem> {
         .resource(.patch, "shopping-list-items/\(itemID)", body: SubstituteBody(substituteLabel: label))
     }

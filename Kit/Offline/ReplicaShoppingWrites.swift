@@ -38,7 +38,7 @@ extension Replica {
         return LocalResult(body: answer, areas: [.shopping], change: QueuedChange(shoppingItem: id))
     }
 
-    /// Checks an item off or on, skips it or opens it again, names its substitute or renames it, the way the server does.
+    /// Checks an item off or on, skips it or opens it again, names its substitute, renames it or says how much to buy, the way the server does.
     ///
     /// A substitute given as text names the product of that name, if there is one. An item that is not checked off forgets its substitute.
     private func settle(_ item: inout JSONObject, as body: JSONObject, now: Date) {
@@ -50,6 +50,9 @@ extension Replica {
         }
         if let label = body["label"] {
             item["label"] = label
+        }
+        if let quantity = body["quantity"] as? String, item["is_manual"] as? Bool == true {
+            item["quantity"] = quantity.isEmpty ? NSNull() : quantity
         }
         if body["substitute_product_id"] != nil || body["substitute_label"] != nil {
             let label = (body["substitute_label"] as? String).flatMap { $0.isEmpty ? nil : $0 }
@@ -66,10 +69,12 @@ extension Replica {
     ///
     /// The item names the product of `product_id`, else the product whose name or alias equals `label`,
     /// else it stays free text. A list that has a manual item for the product answers with that item, unchecked.
+    /// A quantity that is given says how much to buy.
     private mutating func addShoppingItem(_ request: LocalRequest, key: String, now: Date) throws -> LocalResult {
         var list = try existing(.shoppingLists, request.id(at: 1))
         var items = list["items"] as? [JSONObject] ?? []
         let label = request.body["label"] as? String
+        let quantity = (request.body["quantity"] as? String).flatMap { $0.isEmpty ? nil : $0 }
         let product = try (request.body["product_id"] as? Int).map { try existing(.products, $0) } ?? label.flatMap(product(named:))
         let known = product.flatMap { product in
             items.firstIndex { $0["is_manual"] as? Bool == true && ($0["product"] as? JSONObject)?.recordID == product.recordID }
@@ -80,9 +85,12 @@ extension Replica {
             items[known]["checked_at"] = NSNull()
             items[known]["skipped_at"] = NSNull()
             items[known]["substitute"] = NSNull()
+            if let quantity {
+                items[known]["quantity"] = quantity
+            }
             item = items[known]
         } else {
-            item = manualItem(label: label, product: product, creationKey: key)
+            item = manualItem(label: label, quantity: quantity, product: product, creationKey: key)
             items.append(item)
             created = [item.recordID ?? 0]
         }
@@ -124,9 +132,9 @@ extension Replica {
     /// A manual item as the server would create it; it remembers the key of its creation so that other devices can name it.
     ///
     /// An item added by its product carries no label.
-    mutating func manualItem(label: String?, product: JSONObject?, creationKey: String) -> JSONObject {
+    mutating func manualItem(label: String?, quantity: String? = nil, product: JSONObject?, creationKey: String) -> JSONObject {
         [
-            "id": makeTemporaryID(), "label": label ?? (product == nil ? "" : NSNull()), "is_manual": true,
+            "id": makeTemporaryID(), "label": label ?? (product == nil ? "" : NSNull()), "quantity": quantity ?? NSNull(), "is_manual": true,
             "needed_amount": NSNull(), "purchase_amount": NSNull(), "packages": [JSONObject](), "leftover_amount": 0,
             "wasted_amount": 0, "uses": [JSONObject](), "is_approximate": false, "extra_amounts": [JSONObject](),
             "checked_at": NSNull(), "skipped_at": NSNull(), "substitute": NSNull(), "product": product ?? NSNull(), "creation_key": creationKey,

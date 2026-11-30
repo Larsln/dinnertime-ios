@@ -503,6 +503,16 @@
         }
       }
     },
+    "Add item, e.g. 3 apples": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eintrag hinzufügen, z. B. 3 Äpfel"
+          }
+        }
+      }
+    },
     "Add opened packages so that the plan uses them up.": {
       "localizations": {
         "de": {
@@ -4379,6 +4389,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "z. B. 12 Zimtschnecken oder 1 Blech"
+          }
+        }
+      }
+    },
+    "e.g. 3 or 500 g": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "z. B. 3 oder 500 g"
           }
         }
       }
