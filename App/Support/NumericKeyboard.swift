@@ -1,8 +1,9 @@
 import SwiftUI
 
 extension View {
-    /// Uses a number pad. It has no return key; the bar ``KeyboardBar`` puts above every keyboard hides it.
-    func numericKeyboard(_ type: UIKeyboardType) -> some View {
-        keyboardType(type)
+    /// Uses the keyboard of numbers and punctuation. Unlike the number pads it has a return key, which reads "Done" and ends the input.
+    func numericKeyboard() -> some View {
+        keyboardType(.numbersAndPunctuation)
+            .submitLabel(.done)
     }
 }

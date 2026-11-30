@@ -10,7 +10,7 @@ struct AmountField: View {
         LabeledContent("Amount") {
             HStack {
                 TextField("Amount", value: $amount, format: .number)
-                    .numericKeyboard(.decimalPad)
+                    .numericKeyboard()
                     .multilineTextAlignment(.trailing)
                 Text(verbatim: unit.label)
                     .foregroundStyle(.inkMuted)

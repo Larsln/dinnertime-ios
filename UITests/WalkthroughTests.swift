@@ -164,10 +164,10 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(app.buttons["Add"].firstMatch.exists, "The entry for package sizes has no button to add one")
         let size = app.textFields.matching(NSPredicate(format: "placeholderValue == %@", "Size")).firstMatch
         size.tap()
-        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: Self.timeout), "The number pad did not open")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: Self.timeout), "The keyboard did not open")
         record("Package size")
-        app.toolbars.buttons["Done"].tap()
-        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: Self.timeout), "The number pad cannot be closed")
+        app.keyboards.buttons.matching(NSPredicate(format: "label ==[c] %@", "done")).firstMatch.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: Self.timeout), "The keyboard cannot be closed")
         app.navigationBars.buttons.firstMatch.tap()
     }
 

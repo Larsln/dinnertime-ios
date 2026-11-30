@@ -8,7 +8,7 @@ struct NumberField: View {
     var body: some View {
         LabeledContent(title) {
             TextField(title, value: $value, format: .number)
-                .numericKeyboard(.numberPad)
+                .numericKeyboard()
                 .multilineTextAlignment(.trailing)
                 .labelsHidden()
         }

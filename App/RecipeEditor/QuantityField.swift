@@ -5,8 +5,8 @@ import SwiftUI
 ///
 /// While the field is not edited it shows the value the way the recipe does: with fractions, or as
 /// decimal for weights and volumes. Input that cannot be read leaves the value untouched and is kept
-/// as `unreadable`, so that the editor can refuse to save it. The decimal pad has no slash, so the
-/// common fractions stand as buttons below the field while it is edited.
+/// as `unreadable`, so that the editor can refuse to save it. The common fractions stand as buttons
+/// below the field while it is edited.
 struct QuantityField: View {
     private static let glyphs = ["½", "⅓", "¼", "¾"]
 
@@ -22,7 +22,7 @@ struct QuantityField: View {
         Group {
             LabeledContent("Quantity") {
                 TextField("Quantity", text: $text)
-                    .keyboardType(.decimalPad)
+                    .numericKeyboard()
                     .multilineTextAlignment(.trailing)
                     .foregroundStyle(unreadable != nil && !isFocused ? Color.accentDeep : Color.ink)
                     .focused($isFocused)

@@ -19,6 +19,7 @@ struct RecipeIngredientsSection: View {
                         } label: {
                             IngredientDraftRow(line: line, units: units)
                         }
+                        .accessibilityIdentifier("ingredient-line")
                     }
                     .onMove { offsets, destination in
                         group.rows.move(fromOffsets: offsets, toOffset: destination)

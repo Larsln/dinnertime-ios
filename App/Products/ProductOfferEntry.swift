@@ -60,7 +60,7 @@ struct ProductOfferEntry: View {
     private func field(_ title: LocalizedStringKey, text: Binding<String>, focus field: Field, @ViewBuilder suffix: () -> some View) -> some View {
         HStack(spacing: 8) {
             TextField(title, text: text)
-                .keyboardType(.decimalPad)
+                .numericKeyboard()
                 .focused($focus, equals: field)
                 .font(.body)
                 .frame(maxWidth: .infinity, alignment: .leading)

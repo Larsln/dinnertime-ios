@@ -1653,16 +1653,6 @@
         }
       }
     },
-    "Hide keyboard": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tastatur ausblenden"
-          }
-        }
-      }
-    },
     "Homemade: %@": {
       "localizations": {
         "de": {

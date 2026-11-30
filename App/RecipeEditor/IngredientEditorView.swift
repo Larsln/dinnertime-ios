@@ -7,6 +7,8 @@ struct IngredientEditorView: View {
     let units: [MeasureUnit]
     let session: AppSession
 
+    @Environment(\.dismiss) private var dismiss
+
     var body: some View {
         PaperForm {
             Section {
@@ -49,6 +51,13 @@ struct IngredientEditorView: View {
         }
         .navigationTitle("Ingredient")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Done") {
+                    dismiss()
+                }
+            }
+        }
     }
 
     /// The chosen unit; `nil` while the line counts pieces.
