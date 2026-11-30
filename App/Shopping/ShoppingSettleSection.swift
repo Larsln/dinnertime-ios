@@ -3,6 +3,8 @@ import SwiftUI
 
 /// The ways to settle a shopping item without buying its product: not buying it at all, or buying something
 /// else in its place. A skipped item can be brought back, and a replaced one names what was bought.
+///
+/// The picker hangs on the button that opens it: on the section it would be presented once per row and close at once.
 struct ShoppingSettleSection: View {
     let session: AppSession
     let item: ShoppingListItem
@@ -23,6 +25,9 @@ struct ShoppingSettleSection: View {
                 Button("Bought a substitute…", systemImage: "arrow.triangle.swap") {
                     picksSubstitute = true
                 }
+                .sheet(isPresented: $picksSubstitute) {
+                    substitutePicker
+                }
                 if !item.isChecked {
                     Button("Don't buy", systemImage: "nosign") {
                         actions.setSkipped(true)
@@ -36,16 +41,18 @@ struct ShoppingSettleSection: View {
                 Text("Neither adds this product to the pantry.")
             }
         }
-        .sheet(isPresented: $picksSubstitute) {
-            NavigationStack {
-                ProductPickerView(session: session, allowsCreation: false, onUseText: { actions.substitute(.text($0)) }) { product in
-                    actions.substitute(.product(product))
-                }
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button("Cancel") {
-                            picksSubstitute = false
-                        }
+    }
+
+    /// The products to choose what was bought instead from.
+    private var substitutePicker: some View {
+        NavigationStack {
+            ProductPickerView(session: session, allowsCreation: false, onUseText: { actions.substitute(.text($0)) }) { product in
+                actions.substitute(.product(product))
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") {
+                        picksSubstitute = false
                     }
                 }
             }
