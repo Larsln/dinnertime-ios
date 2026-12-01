@@ -1,7 +1,7 @@
 import DinnertimeKit
 import SwiftUI
 
-/// Tells what happens to a meal that was not cooked: the whole plan moves by a day, or the meal falls out.
+/// Tells what happens to a meal that was not cooked: it moves alone to another day, the whole plan moves by a day, or the meal falls out.
 struct MealNotCookedSheet: View {
     let model: TodayModel
     let entry: MealPlanEntry
@@ -13,6 +13,11 @@ struct MealNotCookedSheet: View {
         @Bindable var model = model
         NavigationStack {
             PaperForm {
+                MealPostponeSection(model: model, entry: entry) { day in
+                    run {
+                        await model.move(entry, to: day)
+                    }
+                }
                 Section {
                     Button("Move the whole plan by one day", systemImage: "arrow.right.to.line") {
                         run(model.shiftPlan)
@@ -42,7 +47,7 @@ struct MealNotCookedSheet: View {
             }
             .errorAlert($model.errorMessage)
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.large])
     }
 
     private func run(_ change: @escaping () async -> Bool) {

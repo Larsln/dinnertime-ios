@@ -57,6 +57,16 @@
         }
       }
     },
+    "%@ – keeps until %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ – hält bis %2$@"
+          }
+        }
+      }
+    },
     "%lld changes have not been sent yet and will be lost.": {
       "localizations": {
         "de": {
@@ -2083,6 +2093,36 @@
         }
       }
     },
+    "Move anyway": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trotzdem verschieben"
+          }
+        }
+      }
+    },
+    "Move only this dish to": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur dieses Gericht verschieben auf"
+          }
+        }
+      }
+    },
+    "Move the dish": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gericht verschieben"
+          }
+        }
+      }
+    },
     "Move the plan": {
       "localizations": {
         "de": {
@@ -3783,6 +3823,16 @@
         }
       }
     },
+    "The other dishes stay where they are.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die anderen Gerichte bleiben, wo sie sind."
+          }
+        }
+      }
+    },
     "The other person liked this – do you?": {
       "localizations": {
         "de": {
@@ -3849,6 +3899,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diese Werte hat die KI geschätzt. Bestätige oder korrigiere sie, damit Einkaufsliste und Umrechnungen stimmen."
+          }
+        }
+      }
+    },
+    "These will not keep until then:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis dahin halten nicht mehr:"
           }
         }
       }

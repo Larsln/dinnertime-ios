@@ -125,6 +125,11 @@ public enum MealPlanEndpoints {
         .empty(.post, "meal-plan/\(id)/skip")
     }
 
+    /// `GET /meal-plan/{id}/spoilage`: what the meal uses that no longer keeps when it is cooked on `date`.
+    public static func spoilage(id: Int, date: DayDate) -> Endpoint<[SpoiledProduct]> {
+        .resource(.get, "meal-plan/\(id)/spoilage", query: [URLQueryItem(name: "date", value: date.description)])
+    }
+
     /// `POST /meal-plan/suggest`: proposes recipes for slots without saving anything.
     public static func suggest(_ request: MealPlanSuggestionRequest) -> Endpoint<MealSuggestions> {
         .plain(.post, "meal-plan/suggest", body: request)

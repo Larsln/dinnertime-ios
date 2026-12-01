@@ -27,6 +27,18 @@ extension TodayModel {
         }
     }
 
+    /// Moves a single meal to another day; its sides and what is made at home for it follow.
+    func move(_ entry: MealPlanEntry, to day: DayDate) async -> Bool {
+        await change {
+            _ = try await session.send(MealPlanEndpoints.update(id: entry.id, date: day, meal: entry.meal, recipeID: entry.recipe.id, servings: entry.servings))
+        }
+    }
+
+    /// What the meal uses that no longer keeps on `day`. Empty where the server cannot be asked, as the hint is no condition for moving.
+    func spoilage(of entry: MealPlanEntry, on day: DayDate) async -> [SpoiledProduct] {
+        (try? await session.send(MealPlanEndpoints.spoilage(id: entry.id, date: day))) ?? []
+    }
+
     /// Lets a meal fall out; what was bought for it goes to the pantry.
     func skip(_ entry: MealPlanEntry) async -> Bool {
         await change {
