@@ -13,6 +13,11 @@ public struct ServerInfo: Decodable, Hashable, Sendable {
     /// Provider for single sign-on, if one is configured.
     public let oidc: OIDCConfiguration?
 
+    /// Whether the server lets local accounts sign in with username and password.
+    public var offersPassword: Bool {
+        authMethods.contains("password")
+    }
+
     /// Provider to offer for single sign-on, if the server supports it.
     public var oidcProvider: OIDCConfiguration? {
         authMethods.contains("oidc") ? oidc : nil
@@ -25,9 +30,11 @@ public struct OIDCConfiguration: Decodable, Hashable, Sendable {
     public let issuer: URL
     /// Client identifier registered at the provider.
     public let clientID: String
+    /// What the household calls its provider, for the button that signs in with it; `nil` where the server names none.
+    public let name: String?
 
     private enum CodingKeys: String, CodingKey {
-        case issuer
+        case issuer, name
         case clientID = "clientId"
     }
 }

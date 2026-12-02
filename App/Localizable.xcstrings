@@ -1083,6 +1083,16 @@
         }
       }
     },
+    "Connect to the server of your household.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinde dich mit dem Server eures Haushalts."
+          }
+        }
+      }
+    },
     "Content": {
       "localizations": {
         "de": {
@@ -3533,6 +3543,16 @@
         }
       }
     },
+    "Sign in with %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit %@ anmelden"
+          }
+        }
+      }
+    },
     "Sign in with single sign-on": {
       "localizations": {
         "de": {
@@ -4619,6 +4639,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "angebrochene Packungen und Vorrat zuerst"
+          }
+        }
+      }
+    },
+    "or": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "oder"
           }
         }
       }

@@ -52,13 +52,3 @@ struct BrandMark: View {
         return path
     }
 }
-
-/// The sign of the app centered above a form, as a row without a background.
-struct BrandMarkRow: View {
-    var body: some View {
-        BrandMark(size: 84)
-            .frame(maxWidth: .infinity)
-            .listRowBackground(Color.clear)
-            .listRowInsets(EdgeInsets())
-    }
-}

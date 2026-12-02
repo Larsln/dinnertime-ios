@@ -10,35 +10,27 @@ struct ServerSetupView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            PaperForm {
-                BrandMarkRow()
-                Section {
-                    TextField("Server address", text: $model.address, prompt: Text(verbatim: "https://meals.example.org"))
-                        .keyboardType(.URL)
-                        .textContentType(.URL)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .onSubmit(connect)
-                        .accessibilityIdentifier("server-address")
-                } footer: {
-                    Text("Enter the address of the server your household runs. Addresses outside your home network need HTTPS.")
-                }
-                Section {
-                    Button(action: connect) {
-                        if model.isConnecting {
-                            ProgressView()
-                        } else {
-                            Text("Connect")
-                        }
-                    }
-                    .frame(maxWidth: .infinity)
+        OnboardingScreen(title: AppConfiguration.displayName, subtitle: String(localized: "Connect to the server of your household.")) {
+            VStack(spacing: 10) {
+                TextField("Server address", text: $model.address, prompt: Text(verbatim: "https://meals.example.org"))
+                    .keyboardType(.URL)
+                    .textContentType(.URL)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .submitLabel(.go)
+                    .onSubmit(connect)
+                    .accessibilityIdentifier("server-address")
+                    .entryField()
+                OnboardingButton(title: "Connect", isWorking: model.isConnecting, action: connect)
                     .disabled(!model.canConnect)
-                }
+                    .padding(.top, 6)
             }
-            .navigationTitle(Text(verbatim: AppConfiguration.displayName))
-            .errorAlert($model.errorMessage)
+            Text("Enter the address of the server your household runs. Addresses outside your home network need HTTPS.")
+                .font(.footnote)
+                .foregroundStyle(.inkMuted)
+                .multilineTextAlignment(.center)
         }
+        .errorAlert($model.errorMessage)
     }
 
     private func connect() {
