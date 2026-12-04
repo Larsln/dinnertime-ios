@@ -2,6 +2,10 @@ import Foundation
 
 /// Products and the review of suggested values.
 public enum ProductEndpoints {
+    private struct StockLevelBody: Encodable {
+        let stockLevel: StockLevel
+    }
+
     private struct NameBody: Encodable {
         let name: String
     }
@@ -54,6 +58,11 @@ public enum ProductEndpoints {
     /// `PATCH /products/{id}`: changes only the note of a product; `nil` clears it.
     public static func setNote(_ note: String?, id: Int) -> Endpoint<Product> {
         .resource(.patch, "products/\(id)", body: NoteBody(note: note))
+    }
+
+    /// `PATCH /products/{id}`: says how much there is of a staple; shopping lists follow on the server.
+    public static func setStockLevel(_ level: StockLevel, id: Int) -> Endpoint<Product> {
+        .resource(.patch, "products/\(id)", body: StockLevelBody(stockLevel: level))
     }
 
     /// `PATCH /products/{id}`: changes only what a product is bought by, so that sizes in the new unit can be stored.

@@ -42,8 +42,9 @@ struct ProductDetailsSection: View {
                     Text(verbatim: unit.purchaseKind)
                 }
             }
+            NumberField(title: "Shelf life unopened from purchase (days)", value: $draft.unopenedShelfLife)
             NumberField(title: "Shelf life once opened (days)", value: $draft.shelfLife)
-            Toggle("Always in stock, never on the shopping list", isOn: $draft.isPantryStaple)
+            Toggle("Staple: not weighed, counts as there until it runs low", isOn: $draft.isPantryStaple)
                 .tint(.herb)
         } footer: {
             if isSuggested, draft.isPantryStaple {

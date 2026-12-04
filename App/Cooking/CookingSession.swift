@@ -47,6 +47,17 @@ final class CookingSession: ErrorReporting {
         uses[ingredient.id] = uses[ingredient.id] == nil ? .recipe : nil
     }
 
+    /// Says that a staple runs low or is out, which puts it on the shopping list, and checks its line off.
+    func report(_ level: StockLevel, of ingredient: Ingredient) async {
+        guard let product = ingredient.product else {
+            return
+        }
+        uses[ingredient.id] = .recipe
+        await attempt {
+            _ = try await session.send(ProductEndpoints.setStockLevel(level, id: product.id))
+        }
+    }
+
     /// Ends cooking: books at once when every line with a product is checked off, and asks about the others first.
     func finish() async {
         isWorking = true

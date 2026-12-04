@@ -22,6 +22,25 @@ struct CatalogRequestTests {
         #expect(request.url?.query() == "search=zw&page=2")
     }
 
+    @Test func staplesSayHowMuchThereIsAndPurchasesHowLongTheyKeep() throws {
+        let level = try json(builder.request(for: ProductEndpoints.setStockLevel(.low, id: 4)))
+        let input = ProductInput(name: "Hack", icon: nil, storeSectionID: nil, baseUnit: .gram, isPantryStaple: false, shelfLifeOpenedDays: 1, shelfLifeDays: 3)
+        let update = try json(builder.request(for: ProductEndpoints.update(id: 4, input)))
+        let expiry = try json(builder.request(for: PantryEndpoints.setExpiry(DayDate(year: 2026, month: 12, day: 6), id: 9)))
+        let product = #"{"id": 1, "name": "Salz", "plural_name": null, "icon": null, "base_unit": "g", "is_pantry_staple": true, "status": "confirmed"}"#
+        let old = try PantryEndpoints.staples.decode(Data(#"{"data": [\#(product)]}"#.utf8))
+        let out = try PantryEndpoints.staples.decode(Data(#"{"data": [\#(product.dropLast()), "stock_level": "out", "shelf_life_days": 30}]}"#.utf8))
+
+        #expect(level["stock_level"] as? String == "low")
+        #expect(level.count == 1)
+        #expect(update["shelf_life_days"] as? Int == 3)
+        #expect(expiry["expires_on"] as? String == "2026-12-06")
+        #expect(old.first?.stockLevel == .there)
+        #expect(out.first?.stockLevel == .out)
+        #expect(out.first?.shelfLifeDays == 30)
+        #expect(out.first?.isStaple == true)
+    }
+
     @Test func updatesProductAndClearsMissingValues() throws {
         let input = ProductInput(name: "Schmand", icon: "milk", storeSectionID: nil, baseUnit: .milliliter, isPantryStaple: true, shelfLifeOpenedDays: nil)
         let request = try builder.request(for: ProductEndpoints.update(id: 4, input))

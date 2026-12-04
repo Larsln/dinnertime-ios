@@ -32,6 +32,8 @@ struct ProductDraft {
     var isPantryStaple: Bool
     /// Days an opened package stays usable; `nil` for products that keep.
     var shelfLife: Int?
+    /// Days an unopened package keeps from the day it was bought; `nil` for products that keep.
+    var unopenedShelfLife: Int?
     /// What the household noted about the product; empty for none.
     var note: String
     /// The product this one is bought as; `nil` to buy it as itself.
@@ -47,6 +49,7 @@ struct ProductDraft {
         baseUnit = product.baseUnit
         isPantryStaple = product.isPantryStaple ?? false
         shelfLife = product.shelfLifeOpenedDays
+        unopenedShelfLife = product.shelfLifeDays
         note = product.note ?? ""
         buyAs = product.buyAs
         generic = product.generic
@@ -69,7 +72,8 @@ struct ProductDraft {
             shelfLifeOpenedDays: shelfLife,
             note: Product.storedNote(note),
             buyAsID: buyAs?.id,
-            genericID: generic?.id
+            genericID: generic?.id,
+            shelfLifeDays: unopenedShelfLife
         )
     }
 }

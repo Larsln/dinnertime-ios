@@ -62,6 +62,30 @@ struct CookingIngredientRow: View {
 
     private var choices: some View {
         Menu {
+            if ingredient.product?.isStaple == true {
+                stapleChoices
+            } else {
+                amountChoices
+            }
+        } label: {
+            Image(systemName: "slider.horizontal.3")
+                .frame(width: 32, height: 32)
+        }
+        .accessibilityLabel(Text("State the amount of \(name)"))
+    }
+
+    /// A staple is not counted by amount; of it one says that it runs short.
+    @ViewBuilder private var stapleChoices: some View {
+        Button("Running low", systemImage: "shippingbox") {
+            report(.low)
+        }
+        Button("Out", systemImage: "xmark.bin") {
+            report(.out)
+        }
+    }
+
+    @ViewBuilder private var amountChoices: some View {
+        Group {
             Button("As the recipe says", systemImage: "checkmark") {
                 cooking.uses[ingredient.id] = .recipe
             }
@@ -77,11 +101,13 @@ struct CookingIngredientRow: View {
                     asksAmount = true
                 }
             }
-        } label: {
-            Image(systemName: "slider.horizontal.3")
-                .frame(width: 32, height: 32)
         }
-        .accessibilityLabel(Text("State the amount of \(name)"))
+    }
+
+    private func report(_ level: StockLevel) {
+        Task {
+            await cooking.report(level, of: ingredient)
+        }
     }
 
     /// What was said about the line other than that it was used as written.

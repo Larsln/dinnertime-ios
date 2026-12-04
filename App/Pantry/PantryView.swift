@@ -1,7 +1,8 @@
 import DinnertimeKit
 import SwiftUI
 
-/// What is at home: leftovers nothing is planned for with dishes that use them up, then all stock.
+/// What is at home: stock whose day has passed is asked about first, then leftovers with dishes that use them,
+/// all other stock, and the staples that are counted roughly.
 struct PantryView: View {
     let session: AppSession
 
@@ -18,11 +19,16 @@ struct PantryView: View {
     var body: some View {
         NavigationStack {
             PaperList {
+                PantryExpiredSection(items: model.expired) { item, isGone in
+                    Task {
+                        await model.settle(item, isGone: isGone)
+                    }
+                }
                 PantryRestsSection(rests: model.rests) { recipe in
                     suggested = recipe
                 }
                 Section {
-                    ForEach(model.items) { item in
+                    ForEach(model.kept) { item in
                         Button {
                             editedItem = item
                         } label: {
@@ -38,12 +44,17 @@ struct PantryView: View {
                         }
                     }
                 }
+                PantryStaplesSection(staples: model.staples) { product, level in
+                    Task {
+                        await model.setLevel(level, of: product)
+                    }
+                }
             }
             .navigationDestination(item: $suggested) { recipe in
                 RecipeDetailView(session: session, summary: recipe)
             }
             .overlay {
-                if model.hasLoaded, model.items.isEmpty {
+                if model.hasLoaded, model.items.isEmpty, model.staples.isEmpty {
                     ContentUnavailableView("Pantry is empty", systemImage: "refrigerator", description: Text("Add opened packages so that the plan uses them up."))
                 }
             }

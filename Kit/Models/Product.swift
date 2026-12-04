@@ -27,6 +27,10 @@ public struct Product: Decodable, Hashable, Identifiable, Sendable {
     public let icon: String?
     public let baseUnit: BaseUnit
     public let isPantryStaple: Bool?
+    /// How much there is of the product while it is a staple.
+    public let stockLevel: StockLevel
+    /// Days an unopened package keeps from the day it was bought.
+    public let shelfLifeDays: Int?
     /// Days an opened package stays usable.
     public let shelfLifeOpenedDays: Int?
     /// What the household noted about the product beyond the shops that sell it.
@@ -45,7 +49,7 @@ public struct Product: Decodable, Hashable, Identifiable, Sendable {
     public var offers: [ProductOffer]
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, pluralName, icon, baseUnit, isPantryStaple, shelfLifeOpenedDays, note, buyAs, generic, status
+        case id, name, pluralName, icon, baseUnit, isPantryStaple, stockLevel, shelfLifeDays, shelfLifeOpenedDays, note, buyAs, generic, status
         case enrichedAt, recipeCount, storeSection, aliases, conversions, offers
     }
 
@@ -58,6 +62,8 @@ public struct Product: Decodable, Hashable, Identifiable, Sendable {
         baseUnit = try container.decode(BaseUnit.self, forKey: .baseUnit)
         isPantryStaple = try container.decodeIfPresent(Bool.self, forKey: .isPantryStaple)
         shelfLifeOpenedDays = try container.decodeIfPresent(Int.self, forKey: .shelfLifeOpenedDays)
+        stockLevel = try container.decodeIfPresent(StockLevel.self, forKey: .stockLevel) ?? .there
+        shelfLifeDays = try container.decodeIfPresent(Int.self, forKey: .shelfLifeDays)
         note = try container.decodeIfPresent(String.self, forKey: .note)
         buyAs = try container.decodeIfPresent(ProductReference.self, forKey: .buyAs)
         generic = try container.decodeIfPresent(ProductReference.self, forKey: .generic)
@@ -71,7 +77,7 @@ public struct Product: Decodable, Hashable, Identifiable, Sendable {
         offers = (try container.decodeIfPresent([ProductOffer].self, forKey: .offers) ?? []).map { $0.stated(in: baseUnit) }
     }
 
-    /// Whether the household always has the product in stock, so that it is neither planned nor shopped for.
+    /// Whether the product is counted roughly instead of by amount: it is there, runs low or is out.
     ///
     /// A suggestion of the server only counts once somebody confirmed the product.
     public var isStaple: Bool {

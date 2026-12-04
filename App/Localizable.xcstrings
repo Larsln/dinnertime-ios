@@ -743,16 +743,6 @@
         }
       }
     },
-    "Always in stock, never on the shopping list": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Immer vorrätig, kommt nie auf die Einkaufsliste"
-          }
-        }
-      }
-    },
     "Amount": {
       "localizations": {
         "de": {
@@ -1593,6 +1583,16 @@
         }
       }
     },
+    "Expired (%lld)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgelaufen (%lld)"
+          }
+        }
+      }
+    },
     "Expires unused": {
       "localizations": {
         "de": {
@@ -1679,6 +1679,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Für Rezepte wie Tortillas oder Brühe. Gerichte, die das Produkt brauchen, können es dann selber machen statt kaufen. Die Menge gilt für das Rezept, wie es geschrieben ist."
+          }
+        }
+      }
+    },
+    "Gone": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weg"
+          }
+        }
+      }
+    },
+    "Gone, or still good? \"Still good\" asks again in two days.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weg damit oder noch gut? „Noch gut“ fragt in zwei Tagen wieder."
           }
         }
       }
@@ -2069,6 +2089,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lange nicht Gekochtes zuerst"
+          }
+        }
+      }
+    },
+    "Low": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knapp"
           }
         }
       }
@@ -2693,6 +2723,16 @@
         }
       }
     },
+    "Not weighed: they count as there until you say otherwise. What runs low or is out is put on the shopping list.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird nicht gewogen: gilt als da, bis du etwas anderes sagst. Was zur Neige geht oder alle ist, kommt auf die Einkaufsliste."
+          }
+        }
+      }
+    },
     "Note": {
       "localizations": {
         "de": {
@@ -2879,6 +2919,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weitere Produkte"
+          }
+        }
+      }
+    },
+    "Out": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle"
           }
         }
       }
@@ -3443,6 +3493,16 @@
         }
       }
     },
+    "Running low": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geht zur Neige"
+          }
+        }
+      }
+    },
     "Save": {
       "localizations": {
         "de": {
@@ -3589,6 +3649,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Haltbarkeit nach dem Öffnen (Tage)"
+          }
+        }
+      }
+    },
+    "Shelf life unopened from purchase (days)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haltbar ungeöffnet ab Kauf (Tage)"
           }
         }
       }
@@ -3783,6 +3853,26 @@
         }
       }
     },
+    "Staple: not weighed, counts as there until it runs low": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grundvorrat: wird nicht gewogen, gilt als da, bis es zur Neige geht"
+          }
+        }
+      }
+    },
+    "Staples": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grundvorrat"
+          }
+        }
+      }
+    },
     "Starred stores decide which package sizes the shopping list uses. Other stores only count for what nothing else sells.": {
       "localizations": {
         "de": {
@@ -3819,6 +3909,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Schritte lassen sich in Gruppen zusammenfassen, etwa Boden, Füllung und Dekoration."
+          }
+        }
+      }
+    },
+    "Still good": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch gut"
+          }
+        }
+      }
+    },
+    "Stock of %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestand von %@"
           }
         }
       }
@@ -4049,6 +4159,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Danach Einkaufsliste erstellen"
+          }
+        }
+      }
+    },
+    "There": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da"
           }
         }
       }

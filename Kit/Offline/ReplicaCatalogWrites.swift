@@ -30,7 +30,7 @@ extension Replica {
             remove(.products, id)
             return LocalResult(areas: [.products], change: QueuedChange())
         } else if request.matches(.patch, "products", "*") {
-            for field in ["name", "plural_name", "icon", "base_unit", "is_pantry_staple", "shelf_life_opened_days", "note"] {
+            for field in ["name", "plural_name", "icon", "base_unit", "is_pantry_staple", "shelf_life_opened_days", "shelf_life_days", "stock_level", "note"] {
                 if let value = request.body[field] {
                     product[field] = value
                 }

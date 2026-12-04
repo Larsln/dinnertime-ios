@@ -9,6 +9,10 @@ public enum PantryEndpoints {
         let expiresOn: DayDate?
     }
 
+    private struct ExpiryBody: Encodable {
+        let expiresOn: DayDate
+    }
+
     private struct AmountBody: Encodable {
         let amount: Double
     }
@@ -16,6 +20,16 @@ public enum PantryEndpoints {
     /// `GET /pantry`: all items, soonest expiry first.
     public static var list: Endpoint<[PantryItem]> {
         .resource(.get, "pantry")
+    }
+
+    /// `GET /pantry/staples`: the staples with how much there is of each, those to buy first.
+    public static var staples: Endpoint<[Product]> {
+        .resource(.get, "pantry/staples")
+    }
+
+    /// `PATCH /pantry/{id}`: changes the day an item expires on.
+    public static func setExpiry(_ day: DayDate, id: Int) -> Endpoint<PantryItem> {
+        .resource(.patch, "pantry/\(id)", body: ExpiryBody(expiresOn: day))
     }
 
     /// `GET /pantry/rests`: opened stock that spoils with nothing planned for it, and dishes that use it up.
