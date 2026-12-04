@@ -2,7 +2,7 @@ import DinnertimeKit
 import SwiftUI
 
 /// The shopping list as tiles: the open items by area of the store, the checked and skipped ones in a last section.
-/// If the household wants it, a note between them names what is at home already.
+/// A note between them names what the list counts on being at home.
 ///
 /// On narrow screens the details of an item open as a sheet. On wide screens more tiles stand in a row
 /// and the details of the chosen item stand in a panel at the right.
@@ -19,7 +19,6 @@ struct ShoppingBoard: View {
     /// The item whose details the panel shows on wide screens.
     @State private var selectedID: Int?
     @Environment(\.horizontalSizeClass) private var sizeClass
-    @Environment(HouseholdStore.self) private var household
 
     var body: some View {
         if sizeClass == .regular {
@@ -50,8 +49,12 @@ struct ShoppingBoard: View {
                             .sectionHeadingStyle()
                     }
                 }
-                if household.showStockedNeeds, !list.inStock.isEmpty {
-                    ShoppingStockNote(needs: list.inStock)
+                if !list.inStock.isEmpty {
+                    ShoppingStockNote(needs: list.inStock) { need in
+                        Task {
+                            await model.reportMissing(need)
+                        }
+                    }
                 }
                 if !list.settledItems.isEmpty {
                     grid(of: list.settledItems) {

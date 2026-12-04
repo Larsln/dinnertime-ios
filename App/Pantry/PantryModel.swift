@@ -7,6 +7,8 @@ import Observation
 final class PantryModel: ErrorReporting {
     var errorMessage: String?
     private(set) var items: [PantryItem] = []
+    /// Leftovers nothing is planned for, with dishes that use them; empty where the server cannot be asked.
+    private(set) var rests = PantryRests()
     private(set) var hasLoaded = false
 
     private let session: AppSession
@@ -21,6 +23,7 @@ final class PantryModel: ErrorReporting {
             items = try await session.send(PantryEndpoints.list)
             hasLoaded = true
         }
+        rests = (try? await session.send(PantryEndpoints.rests)) ?? PantryRests()
     }
 
     /// Adds an amount of a product; returns whether the server accepted it.

@@ -6,6 +6,8 @@ struct RecipeIngredientColumn: View {
     let recipe: Recipe
     @Bindable var model: RecipeDetailModel
 
+    @Environment(CookingSession.self) private var cooking: CookingSession?
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Ingredients")
@@ -25,7 +27,11 @@ struct RecipeIngredientColumn: View {
                         .accessibilityAddTraits(.isHeader)
                 }
                 ForEach(group.ingredients) { ingredient in
-                    IngredientRow(ingredient: ingredient, scale: model.scale)
+                    if let cooking, !cooking.isCooked {
+                        CookingIngredientRow(ingredient: ingredient, scale: model.scale, cooking: cooking)
+                    } else {
+                        IngredientRow(ingredient: ingredient, scale: model.scale)
+                    }
                     if ingredient.id != group.ingredients.last?.id {
                         Divider()
                             .overlay(.line)

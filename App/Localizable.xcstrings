@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@ missing?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ fehlt?"
+          }
+        }
+      }
+    },
     "%@ of %lld": {
       "localizations": {
         "de": {
@@ -43,6 +53,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@-fache Menge"
+          }
+        }
+      }
+    },
+    "%@ used": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ benutzt"
           }
         }
       }
@@ -233,6 +253,16 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld more to buy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sonst fehlen %lld"
           }
         }
       }
@@ -673,6 +703,16 @@
         }
       }
     },
+    "All there is": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles, was da ist"
+          }
+        }
+      }
+    },
     "Allow": {
       "localizations": {
         "de": {
@@ -733,12 +773,42 @@
         }
       }
     },
+    "Another amount": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere Menge"
+          }
+        }
+      }
+    },
+    "Another amount…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere Menge …"
+          }
+        }
+      }
+    },
     "Any kind": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Egal welche Sorte"
+          }
+        }
+      }
+    },
+    "Apply": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übernehmen"
           }
         }
       }
@@ -759,6 +829,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Als sich selbst"
+          }
+        }
+      }
+    },
+    "As the recipe says": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie im Rezept"
           }
         }
       }
@@ -1803,12 +1883,12 @@
         }
       }
     },
-    "Ingredients already bought go to the pantry.": {
+    "Ingredients already bought stay in the pantry.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bereits gekaufte Zutaten kommen in den Vorrat."
+            "value": "Bereits gekaufte Zutaten bleiben im Vorrat."
           }
         }
       }
@@ -1819,6 +1899,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Instagram zeigt manche Videos nur angemeldeten Nutzern. Exportiere dafür die Cookies eines angemeldeten Browsers als cookies.txt (Netscape-Format) und lade die Datei hier hoch. Nimm am besten ein Zweitkonto."
+          }
+        }
+      }
+    },
+    "Its stock is emptied and the product is put on the shopping list.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Bestand wird geleert und das Produkt kommt auf die Einkaufsliste."
           }
         }
       }
@@ -2089,6 +2179,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Milliliter"
+          }
+        }
+      }
+    },
+    "Missing, buy it": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlt, einkaufen"
           }
         }
       }
@@ -2413,6 +2513,16 @@
         }
       }
     },
+    "No recipe uses these leftovers.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Rezept verwendet diese Reste."
+          }
+        }
+      }
+    },
     "No recipes": {
       "localizations": {
         "de": {
@@ -2513,6 +2623,16 @@
         }
       }
     },
+    "Not checked off": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht abgehakt"
+          }
+        }
+      }
+    },
     "Not cooked": {
       "localizations": {
         "de": {
@@ -2559,6 +2679,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nicht gespeichert"
+          }
+        }
+      }
+    },
+    "Not used": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht benutzt"
           }
         }
       }
@@ -2709,6 +2839,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Angebrochen"
+          }
+        }
+      }
+    },
+    "Opened packages with nothing planned for them, and dishes that use them up.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angebrochenes, für das nichts geplant ist, und Gerichte, die es aufbrauchen."
           }
         }
       }
@@ -3503,16 +3643,6 @@
         }
       }
     },
-    "Show what is in stock on the shopping list": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vorrätiges auf der Einkaufsliste zeigen"
-          }
-        }
-      }
-    },
     "Side: %@": {
       "localizations": {
         "de": {
@@ -3663,6 +3793,16 @@
         }
       }
     },
+    "State the amount of %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menge für %@ angeben"
+          }
+        }
+      }
+    },
     "Step": {
       "localizations": {
         "de": {
@@ -3679,16 +3819,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Schritte lassen sich in Gruppen zusammenfassen, etwa Boden, Füllung und Dekoration."
-          }
-        }
-      }
-    },
-    "Stock leftovers": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reste in den Vorrat übernehmen"
           }
         }
       }
@@ -3783,6 +3913,16 @@
         }
       }
     },
+    "Take from pantry": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbuchen"
+          }
+        }
+      }
+    },
     "Tap an item to check it off. Press and hold it to see its details here.": {
       "localizations": {
         "de": {
@@ -3839,6 +3979,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Zutaten des Rezepts kommen statt des Produkts auf die Einkaufsliste. Die Wahl gilt auch für die nächsten Gerichte."
+          }
+        }
+      }
+    },
+    "The list counts on these. Tap what is not there after all.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Damit rechnet die Liste. Tippe an, was doch nicht da ist."
           }
         }
       }
@@ -4193,6 +4343,16 @@
         }
       }
     },
+    "Uses %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbraucht %@"
+          }
+        }
+      }
+    },
     "Uses %@ from the pantry": {
       "localizations": {
         "de": {
@@ -4373,22 +4533,22 @@
         }
       }
     },
-    "What the planned meals need and is at home already is noted below the list, so that you can check it.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Was die geplanten Gerichte brauchen und schon zu Hause ist, steht als Notiz unter der Liste, damit du es prüfen kannst."
-          }
-        }
-      }
-    },
     "When you plan this dish, only sides of the kinds switched on are offered.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Beim Einplanen dieses Gerichts werden nur Beilagen der eingeschalteten Arten angeboten."
+          }
+        }
+      }
+    },
+    "Which of these did you use? What is switched off stays in the pantry.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was davon hast du benutzt? Ausgeschaltetes bleibt im Vorrat."
           }
         }
       }
@@ -4559,6 +4719,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "z. B. 3 oder 500 g"
+          }
+        }
+      }
+    },
+    "everything else is there": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sonst alles da"
           }
         }
       }
@@ -4750,6 +4920,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "hinterlegt"
+          }
+        }
+      }
+    },
+    "until %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bis %@"
           }
         }
       }

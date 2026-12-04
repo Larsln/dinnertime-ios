@@ -1,7 +1,8 @@
 import DinnertimeKit
 import SwiftUI
 
-/// Rates a meal that was eaten: stars for its recipe and how the portion was. Saving marks it as cooked.
+/// Rates a meal that was eaten: stars for its recipe and how the portion was. Saving marks it as cooked, which
+/// takes its ingredients out of the pantry as the recipe says unless that was said while cooking.
 struct MealRatingSheet: View {
     let model: TodayModel
     let entry: MealPlanEntry

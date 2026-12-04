@@ -18,6 +18,11 @@ public enum PantryEndpoints {
         .resource(.get, "pantry")
     }
 
+    /// `GET /pantry/rests`: opened stock that spoils with nothing planned for it, and dishes that use it up.
+    public static var rests: Endpoint<PantryRests> {
+        .resource(.get, "pantry/rests")
+    }
+
     /// `POST /pantry`: adds an amount of a product.
     ///
     /// Without `expiresOn` the server derives the expiry from the shelf life of the product.

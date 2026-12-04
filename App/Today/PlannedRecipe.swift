@@ -8,6 +8,8 @@ struct PlannedRecipe: Hashable {
     let courses: [MealCourse]
     /// The one of the courses the recipe is; `nil` without courses.
     let courseID: Int?
+    /// The plan entry of the dish the recipe is cooked for, which is what is marked as cooked.
+    let meal: MealPlanEntry
 
     /// - Parameter entries: The plan the entry belongs to, where its meal, sides and homemade parts are looked up.
     init(_ entry: MealPlanEntry, among entries: [MealPlanEntry] = []) {
@@ -16,6 +18,7 @@ struct PlannedRecipe: Hashable {
         servings = entry.portions
         courses = table.count > 1 ? table.map(MealCourse.init) : []
         courseID = courses.isEmpty ? nil : entry.id
+        meal = table.first ?? entry
     }
 }
 

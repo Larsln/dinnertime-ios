@@ -8,6 +8,7 @@ extension TodayModel {
     }
 
     /// Marks a meal as cooked and stores the rating of its recipe and the verdict on its portion, as far as given.
+    /// Cooking takes its ingredients out of the pantry as the recipe says, unless that was said while cooking.
     func confirm(_ entry: MealPlanEntry, rating: Int?, verdict: PortionVerdict?) async -> Bool {
         await change {
             _ = try await session.send(MealPlanEndpoints.setCooked(true, id: entry.id))

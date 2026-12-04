@@ -1,13 +1,14 @@
 import DinnertimeKit
 import SwiftUI
 
-/// Opened and leftover products at home.
+/// What is at home: leftovers nothing is planned for with dishes that use them up, then all stock.
 struct PantryView: View {
     let session: AppSession
 
     @State private var model: PantryModel
     @State private var showsAddSheet = false
     @State private var editedItem: PantryItem?
+    @State private var suggested: RecipeSummary?
 
     init(session: AppSession) {
         self.session = session
@@ -16,20 +17,30 @@ struct PantryView: View {
 
     var body: some View {
         NavigationStack {
-            PaperList(model.items) { item in
-                Button {
-                    editedItem = item
-                } label: {
-                    PantryRow(item: item)
+            PaperList {
+                PantryRestsSection(rests: model.rests) { recipe in
+                    suggested = recipe
                 }
-                .tint(.ink)
-                .swipeActions {
-                    Button("Delete", systemImage: "trash", role: .destructive) {
-                        Task {
-                            await model.delete(item)
+                Section {
+                    ForEach(model.items) { item in
+                        Button {
+                            editedItem = item
+                        } label: {
+                            PantryRow(item: item)
+                        }
+                        .tint(.ink)
+                        .swipeActions {
+                            Button("Delete", systemImage: "trash", role: .destructive) {
+                                Task {
+                                    await model.delete(item)
+                                }
+                            }
                         }
                     }
                 }
+            }
+            .navigationDestination(item: $suggested) { recipe in
+                RecipeDetailView(session: session, summary: recipe)
             }
             .overlay {
                 if model.hasLoaded, model.items.isEmpty {

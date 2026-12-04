@@ -7,15 +7,6 @@ extension Replica {
         if request.matches(.post, "shopping-lists", "*", "items") {
             return try addShoppingItem(request, key: key, now: now)
         }
-        if request.matches(.post, "shopping-lists", "*", "stock-leftovers") {
-            var list = try existing(.shoppingLists, request.id(at: 1))
-            guard list["leftovers_stocked_at"] is NSNull || list["leftovers_stocked_at"] == nil else {
-                throw failure(409)
-            }
-            list["leftovers_stocked_at"] = JSONValue.timestamp(now)
-            put(.shoppingLists, list)
-            return LocalResult(body: resource(shownList(list)), areas: [.shopping], change: QueuedChange())
-        }
         guard request.path.first == "shopping-list-items", let id = request.id(at: 1), var list = listHolding(item: id) else {
             return request.path.first == "shopping-list-items" ? try missing() : nil
         }

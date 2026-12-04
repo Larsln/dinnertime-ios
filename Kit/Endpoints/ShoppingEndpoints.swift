@@ -26,6 +26,10 @@ public enum ShoppingEndpoints {
         var boughtProductId: Int?
     }
 
+    private struct MissingBody: Encodable {
+        let productId: Int
+    }
+
     private struct SkippedBody: Encodable {
         let skipped: Bool
     }
@@ -46,9 +50,10 @@ public enum ShoppingEndpoints {
         .resource(.post, "shopping-lists", body: PeriodBody(from: from, to: to))
     }
 
-    /// `POST /shopping-lists/{id}/stock-leftovers`: moves the leftovers of a list to the pantry.
-    public static func stockLeftovers(listID: Int) -> Endpoint<ShoppingList> {
-        .resource(.post, "shopping-lists/\(listID)/stock-leftovers")
+    /// `POST /shopping-lists/{id}/missing`: states that a product the list counts on is not at home. The server
+    /// empties its stock and answers with the refreshed list, which then buys it.
+    public static func reportMissing(listID: Int, productID: Int) -> Endpoint<ShoppingList> {
+        .resource(.post, "shopping-lists/\(listID)/missing", body: MissingBody(productId: productID))
     }
 
     /// `POST /shopping-lists/{id}/items`: adds a manual item from free text.

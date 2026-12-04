@@ -19,11 +19,6 @@ final class ShoppingModel: ErrorReporting {
         self.session = session
     }
 
-    /// Whether the leftovers of the list can still be moved to the pantry.
-    var canStockLeftovers: Bool {
-        list.map { $0.leftoversStockedAt == nil } ?? false
-    }
-
     /// Whether the list was made for `week`, so that updating it refreshes instead of replacing it.
     func covers(_ week: Week) -> Bool {
         list.map { $0.startsOn == week.start && $0.endsOn == week.end } ?? false
@@ -48,13 +43,13 @@ final class ShoppingModel: ErrorReporting {
         }
     }
 
-    /// Moves the leftovers of the list to the pantry.
-    func stockLeftovers() async {
+    /// States that a product the list counts on is not at home, so that it is bought.
+    func reportMissing(_ need: StockedNeed) async {
         guard let listID = list?.id else {
             return
         }
         await work {
-            list = try await session.send(ShoppingEndpoints.stockLeftovers(listID: listID))
+            list = try await session.send(ShoppingEndpoints.reportMissing(listID: listID, productID: need.productID))
         }
     }
 

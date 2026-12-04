@@ -24,6 +24,24 @@ struct MealCheckTests {
         #expect(ClockTime("soon") == nil)
     }
 
+    @Test func cookingSaysWhatWasReallyUsed() throws {
+        let lines = try JSONCoding.makeDecoder().decode([Ingredient].self, from: Data((1...5).map {
+            #"{"id": \#($0), "position": \#($0), "section": null, "quantity": 100, "unit": null, "product": null, "note": null, "is_estimated": false, "raw_text": "x"}"#
+        }.joined(separator: ",").wrapped.utf8))
+        let used = lines.usedLines(uses: [1: .recipe, 2: IngredientUse.none, 3: .all, 4: .amount(250)], skipped: [5])
+        let plain = try LocalRequest(MealPlanEndpoints.setCooked(true, id: 4))
+        let stated = try LocalRequest(MealPlanEndpoints.setCooked(true, id: 4, used: used))
+        let missing = try LocalRequest(ShoppingEndpoints.reportMissing(listID: 3, productID: 7))
+
+        #expect(used.map(\.ingredientId) == [2, 3, 4, 5])
+        #expect(used.map(\.quantity) == [0, nil, 250, 0])
+        #expect(used[1].all == true)
+        #expect(plain.body["used"] == nil)
+        #expect((stated.body["used"] as? [[String: Any]])?.count == 4)
+        #expect(missing.path == ["shopping-lists", "3", "missing"])
+        #expect(missing.body["product_id"] as? Int == 7)
+    }
+
     @Test func theTimeIsSentAsTextAndSwitchedOffWithNull() throws {
         let set = try LocalRequest(AuthEndpoints.setMealCheckTime(ClockTime(hour: 19, minute: 0)))
         let off = try LocalRequest(AuthEndpoints.setMealCheckTime(nil))
@@ -89,5 +107,12 @@ struct MealCheckTests {
         #expect(request.method == .post)
         #expect(request.path == ["meal-plan", "7", "skip"])
         #expect(request.body.isEmpty)
+    }
+}
+
+private extension String {
+    /// The text as a JSON array.
+    var wrapped: String {
+        "[\(self)]"
     }
 }

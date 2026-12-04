@@ -80,12 +80,6 @@ struct ShoppingView: View {
         Menu("Actions", systemImage: "ellipsis.circle") {
             Button(updateTitle, systemImage: offline.isOnline ? "arrow.clockwise" : "wifi.slash", action: update)
                 .disabled(!offline.isOnline)
-            Button("Stock leftovers", systemImage: "refrigerator") {
-                Task {
-                    await model.stockLeftovers()
-                }
-            }
-            .disabled(!model.canStockLeftovers)
         }
         .disabled(model.isWorking)
     }

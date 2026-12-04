@@ -32,7 +32,7 @@ struct MealNotCookedSheet: View {
                         }
                     }
                 } footer: {
-                    Text("Ingredients already bought go to the pantry.")
+                    Text("Ingredients already bought stay in the pantry.")
                 }
             }
             .disabled(isSaving)

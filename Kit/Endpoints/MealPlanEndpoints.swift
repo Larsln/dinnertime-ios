@@ -40,6 +40,7 @@ public enum MealPlanEndpoints {
 
     private struct CookedBody: Encodable {
         let cooked: Bool
+        let used: [UsedLine]?
     }
 
     private struct ShiftBody: Encodable {
@@ -109,9 +110,10 @@ public enum MealPlanEndpoints {
         return .resource(.get, "meal-plan/reasons", query: query)
     }
 
-    /// `PATCH /meal-plan/{id}`: marks an entry as cooked or not cooked.
-    public static func setCooked(_ cooked: Bool, id: Int) -> Endpoint<MealPlanEntry> {
-        .resource(.patch, "meal-plan/\(id)", body: CookedBody(cooked: cooked))
+    /// `PATCH /meal-plan/{id}`: marks an entry as cooked or not cooked. Cooking takes its ingredients out of the
+    /// pantry as the recipe says; `used` names the lines of the meal, its sides and its parts that went otherwise.
+    public static func setCooked(_ cooked: Bool, id: Int, used: [UsedLine] = []) -> Endpoint<MealPlanEntry> {
+        .resource(.patch, "meal-plan/\(id)", body: CookedBody(cooked: cooked, used: used.isEmpty ? nil : used))
     }
 
     /// `DELETE /meal-plan/{id}`: removes an entry.

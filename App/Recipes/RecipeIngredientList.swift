@@ -6,6 +6,8 @@ struct RecipeIngredientList: View {
     let recipe: Recipe
     @Bindable var model: RecipeDetailModel
 
+    @Environment(CookingSession.self) private var cooking: CookingSession?
+
     var body: some View {
         if model.canScale {
             Section {
@@ -15,7 +17,11 @@ struct RecipeIngredientList: View {
         ForEach(recipe.ingredientGroups) { group in
             Section {
                 ForEach(group.ingredients) { ingredient in
-                    IngredientRow(ingredient: ingredient, scale: model.scale)
+                    if let cooking, !cooking.isCooked {
+                        CookingIngredientRow(ingredient: ingredient, scale: model.scale, cooking: cooking)
+                    } else {
+                        IngredientRow(ingredient: ingredient, scale: model.scale)
+                    }
                 }
             } header: {
                 if let title = group.title {
