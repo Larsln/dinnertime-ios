@@ -9,14 +9,16 @@ enum CoverEncoder {
     ///
     /// Returns `nil` when the data is not an image.
     static func jpeg(from data: Data) -> Data? {
-        guard let image = UIImage(data: data) else {
-            return nil
-        }
+        UIImage(data: data).flatMap(jpeg(from:))
+    }
+
+    /// Converts an image into an upright JPEG whose longer side is at most 2000 points.
+    static func jpeg(from image: UIImage) -> Data? {
         let longest = max(image.size.width, image.size.height)
-        guard longest > maximumLength else {
+        guard longest > maximumLength || image.imageOrientation != .up else {
             return image.jpegData(compressionQuality: quality)
         }
-        let factor = maximumLength / longest
+        let factor = min(1, maximumLength / longest)
         let size = CGSize(width: image.size.width * factor, height: image.size.height * factor)
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1

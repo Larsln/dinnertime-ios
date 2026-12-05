@@ -1,6 +1,6 @@
 import Foundation
 
-/// A request to turn a link into a recipe.
+/// A request to turn a link or photographed pages into recipes.
 public struct RecipeImport: Decodable, Hashable, Identifiable, Sendable {
     /// Progress of an import.
     public enum Status: String, Decodable, Sendable {
@@ -13,7 +13,10 @@ public struct RecipeImport: Decodable, Hashable, Identifiable, Sendable {
     }
 
     public let id: Int
-    public let url: String
+    /// Link that is imported; `nil` for photos.
+    public let url: String?
+    /// Number of photos that are imported; zero for a link.
+    public let photoCount: Int
     public let status: Status
     /// Current step of a processing import.
     public let stage: Stage?
@@ -30,14 +33,15 @@ public struct RecipeImport: Decodable, Hashable, Identifiable, Sendable {
     public let dishCount: Int?
 
     private enum CodingKeys: String, CodingKey {
-        case id, url, status, stage, error, errorMessage, createdAt, recipe, recipes, dishCount
+        case id, url, photoCount, status, stage, error, errorMessage, createdAt, recipe, recipes, dishCount
     }
 
-    /// Reads an import; answers of servers that produce one recipe per import lack `recipes` and `dish_count`.
+    /// Reads an import; answers of older servers lack `recipes`, `dish_count` and `photo_count`.
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(Int.self, forKey: .id)
-        url = try container.decode(String.self, forKey: .url)
+        url = try container.decodeIfPresent(String.self, forKey: .url)
+        photoCount = try container.decodeIfPresent(Int.self, forKey: .photoCount) ?? 0
         status = try container.decode(Status.self, forKey: .status)
         stage = try container.decodeIfPresent(Stage.self, forKey: .stage)
         error = try container.decodeIfPresent(String.self, forKey: .error)

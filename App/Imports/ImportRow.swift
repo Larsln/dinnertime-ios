@@ -44,9 +44,12 @@ struct ImportRow: View {
         .lineLimit(1)
     }
 
-    /// Site the link points to, without the leading "www".
+    /// Site the link points to, without the leading "www", or the number of photos.
     private var source: String {
-        let host = URL(string: item.url)?.host() ?? item.url
+        guard let url = item.url else {
+            return String(localized: "\(item.photoCount) photos")
+        }
+        let host = URL(string: url)?.host() ?? url
 
         return host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
     }

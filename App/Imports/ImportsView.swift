@@ -1,11 +1,12 @@
 import DinnertimeKit
 import SwiftUI
 
-/// Imports a recipe from a pasted link and lists the recent imports.
+/// Imports recipes from a pasted link or from photos and lists the recent imports.
 struct ImportsView: View {
     let session: AppSession
 
     @State private var model: ImportsModel
+    @State private var isAddingPhotos = false
     @Environment(\.dismiss) private var dismiss
 
     init(session: AppSession) {
@@ -18,6 +19,9 @@ struct ImportsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     ImportComposer(model: model, onSubmit: submit)
+                    PhotoImportButton {
+                        isAddingPhotos = true
+                    }
                     if !session.offline.pendingLinks.isEmpty {
                         heading("Waiting for a connection")
                         ForEach(session.offline.pendingLinks, id: \.self) { link in
@@ -49,6 +53,9 @@ struct ImportsView: View {
                         dismiss()
                     }
                 }
+            }
+            .sheet(isPresented: $isAddingPhotos) {
+                PhotoImportSheet(session: session, onCreated: model.show)
             }
             .task {
                 await model.load()

@@ -45,6 +45,8 @@
 		<string>_mealplan-shop._tcp</string>
 		<string>_mealplan-shop._udp</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Lets you photograph cookbook pages and handwritten recipes to import them.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Lets the app reach the server in your home network and share the shopping list with phones nearby.</string>
 	<key>UIAppFonts</key>

@@ -1,13 +1,14 @@
 import DinnertimeKit
 import SwiftUI
 
-/// A row with a menu to say how many dishes a video shows; by default the server finds out.
+/// A row with a menu to say how many dishes a video or the photos show; by default the server finds out.
 struct DishCountPicker: View {
     @Binding var selection: Int?
+    var title = DishCount.title
 
     var body: some View {
         LabeledContent {
-            Picker(DishCount.title, selection: $selection) {
+            Picker(title, selection: $selection) {
                 ForEach(DishCount.choices, id: \.self) { count in
                     Text(verbatim: DishCount.label(for: count))
                         .tag(count)
@@ -16,7 +17,7 @@ struct DishCountPicker: View {
             .pickerStyle(.menu)
             .labelsHidden()
         } label: {
-            Text(verbatim: DishCount.title)
+            Text(verbatim: title)
         }
     }
 }

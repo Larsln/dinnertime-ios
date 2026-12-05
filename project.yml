@@ -61,6 +61,7 @@ targets:
               - public.data
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
+        NSCameraUsageDescription: Lets you photograph cookbook pages and handwritten recipes to import them.
         NSLocalNetworkUsageDescription: Lets the app reach the server in your home network and share the shopping list with phones nearby.
         NSBonjourServices:
           - _mealplan-shop._tcp

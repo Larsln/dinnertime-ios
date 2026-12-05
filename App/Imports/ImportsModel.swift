@@ -48,14 +48,18 @@ final class ImportsModel: ErrorReporting {
         }
         await attempt {
             do {
-                let created = try await session.send(ImportEndpoints.create(url: url, dishCount: dishCount))
-                imports.removeAll { $0.id == created.id }
-                imports.insert(created, at: 0)
+                show(try await session.send(ImportEndpoints.create(url: url, dishCount: dishCount)))
             } catch APIError.unreachable {
                 session.offline.keep(url, dishCount: dishCount)
             }
             clearInput()
         }
+    }
+
+    /// Puts an import that was queued elsewhere at the top of the list.
+    func show(_ created: RecipeImport) {
+        imports.removeAll { $0.id == created.id }
+        imports.insert(created, at: 0)
     }
 
     private func clearInput() {

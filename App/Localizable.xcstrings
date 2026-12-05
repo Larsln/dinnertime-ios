@@ -277,6 +277,46 @@
         }
       }
     },
+    "%lld photos": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Foto"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Fotos"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld photo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld photos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld products": {
       "localizations": {
         "de": {
@@ -1053,6 +1093,16 @@
         }
       }
     },
+    "Choose from library": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Mediathek wählen"
+          }
+        }
+      }
+    },
     "Choose product": {
       "localizations": {
         "de": {
@@ -1179,6 +1229,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Umrechnungen (%@)"
+          }
+        }
+      }
+    },
+    "Cookbook pages or handwritten recipes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kochbuchseiten oder handgeschriebene Rezepte"
+          }
+        }
+      }
+    },
+    "Cookbook pages or handwritten recipes. Several recipes on one page are told apart, a recipe over several pages is joined. Put the photos in reading order.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kochbuchseiten oder handgeschriebene Rezepte. Mehrere Rezepte auf einer Seite werden getrennt, ein Rezept über mehrere Seiten wird zusammengeführt. Die Fotos in Lesereihenfolge anordnen."
           }
         }
       }
@@ -1679,6 +1749,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Für Rezepte wie Tortillas oder Brühe. Gerichte, die das Produkt brauchen, können es dann selber machen statt kaufen. Die Menge gilt für das Rezept, wie es geschrieben ist."
+          }
+        }
+      }
+    },
+    "From photos": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Fotos"
           }
         }
       }
@@ -2239,6 +2319,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trotzdem verschieben"
+          }
+        }
+      }
+    },
+    "Move back": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach hinten"
+          }
+        }
+      }
+    },
+    "Move forward": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach vorne"
           }
         }
       }
@@ -2943,6 +3043,16 @@
         }
       }
     },
+    "Page %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seite %lld"
+          }
+        }
+      }
+    },
     "Pantry": {
       "localizations": {
         "de": {
@@ -2979,6 +3089,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Passwort"
+          }
+        }
+      }
+    },
+    "Photos can only be read while the server is in reach.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos können nur gelesen werden, solange der Server erreichbar ist."
           }
         }
       }
@@ -3313,6 +3433,26 @@
         }
       }
     },
+    "Recipes from photos": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rezepte aus Fotos"
+          }
+        }
+      }
+    },
+    "Recipes on the photos": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rezepte auf den Fotos"
+          }
+        }
+      }
+    },
     "Refresh list": {
       "localizations": {
         "de": {
@@ -3369,6 +3509,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gruppe entfernen"
+          }
+        }
+      }
+    },
+    "Remove photo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto entfernen"
           }
         }
       }
@@ -3509,6 +3659,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sichern"
+          }
+        }
+      }
+    },
+    "Scan pages": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seiten scannen"
           }
         }
       }
