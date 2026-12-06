@@ -5,6 +5,8 @@ public struct Recipe: Decodable, Hashable, Identifiable, Sendable {
     public var summary: RecipeSummary
     public let sourceURL: URL?
     public let sourcePlatform: String?
+    /// Caption of the video the recipe was imported from, which the server keeps.
+    public let sourceCaption: String?
     /// Address of the copy of the video the server keeps, for recipes imported from one.
     public let videoURL: URL?
     public let mealTagsLocked: Bool
@@ -22,7 +24,7 @@ public struct Recipe: Decodable, Hashable, Identifiable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case sourcePlatform, mealTagsLocked, yieldsProduct, yieldsQuantity, ingredients, steps, tools
+        case sourcePlatform, sourceCaption, mealTagsLocked, yieldsProduct, yieldsQuantity, ingredients, steps, tools
         case yieldsUnitID = "yieldsUnitId"
         case sourceURL = "sourceUrl"
         case videoURL = "videoUrl"
@@ -34,6 +36,7 @@ public struct Recipe: Decodable, Hashable, Identifiable, Sendable {
         sourceURL = try container.decodeIfPresent(URL.self, forKey: .sourceURL)
         videoURL = try container.decodeIfPresent(URL.self, forKey: .videoURL)
         sourcePlatform = try container.decodeIfPresent(String.self, forKey: .sourcePlatform)
+        sourceCaption = try container.decodeIfPresent(String.self, forKey: .sourceCaption)
         mealTagsLocked = try container.decode(Bool.self, forKey: .mealTagsLocked)
         yieldsProduct = try container.decodeIfPresent(Product.self, forKey: .yieldsProduct)
         yieldsQuantity = try container.decodeIfPresent(Double.self, forKey: .yieldsQuantity)

@@ -4663,6 +4663,16 @@
         }
       }
     },
+    "Video caption": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videobeschreibung"
+          }
+        }
+      }
+    },
     "View original": {
       "localizations": {
         "de": {

@@ -31,6 +31,7 @@
         "rating_count": 2,
         "source_url": "https://example.com/zwiebelkuchen",
         "video_url": "/storage/videos/abc123.mp4",
+        "source_caption": "Hot honey tenders #fyp",
         "source_platform": null,
         "meal_tags_locked": true,
         "ingredients": [
