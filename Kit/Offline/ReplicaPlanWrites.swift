@@ -98,6 +98,7 @@ extension Replica {
             let item: JSONObject = [
                 "id": makeTemporaryID(),
                 "amount": request.body["amount"] ?? 0,
+                "in_pieces": request.body["in_pieces"] ?? false,
                 "opened_on": request.body["opened_on"] ?? NSNull(),
                 "expires_on": request.body["expires_on"] ?? expiry(of: product, openedOn: request.body["opened_on"] as? String, now: now),
                 "product": product,

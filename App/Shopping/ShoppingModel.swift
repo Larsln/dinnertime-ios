@@ -43,6 +43,16 @@ final class ShoppingModel: ErrorReporting {
         }
     }
 
+    /// Says whether stock counted in another measure covers what the meals need of a product, or takes the answer back.
+    func answerStock(_ answer: StockQuestion.Answer?, productID: Int) async {
+        guard let listID = list?.id else {
+            return
+        }
+        await work {
+            list = try await session.send(ShoppingEndpoints.answerStock(answer, listID: listID, productID: productID))
+        }
+    }
+
     /// States that a product the list counts on is not at home, so that it is bought.
     func reportMissing(_ need: StockedNeed) async {
         guard let listID = list?.id else {

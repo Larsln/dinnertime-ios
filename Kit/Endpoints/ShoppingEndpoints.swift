@@ -30,6 +30,20 @@ public enum ShoppingEndpoints {
         let productId: Int
     }
 
+    /// Sends `answer` as `null` to take an answer back, since the server asks for the key.
+    private struct StockAnswerBody: Encodable {
+        let answer: StockQuestion.Answer?
+
+        private enum CodingKeys: String, CodingKey {
+            case answer
+        }
+
+        func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(answer, forKey: .answer)
+        }
+    }
+
     private struct SkippedBody: Encodable {
         let skipped: Bool
     }
@@ -48,6 +62,12 @@ public enum ShoppingEndpoints {
     /// `POST /shopping-lists`: creates the list of a period or refreshes the existing one.
     public static func create(from: DayDate, to: DayDate) -> Endpoint<ShoppingList> {
         .resource(.post, "shopping-lists", body: PeriodBody(from: from, to: to))
+    }
+
+    /// `PUT /shopping-lists/{id}/stock-answers/{product id}`: says whether stock counted in another measure covers
+    /// what the meals need of a product, or takes the answer back with `nil`. Answers with the refreshed list.
+    public static func answerStock(_ answer: StockQuestion.Answer?, listID: Int, productID: Int) -> Endpoint<ShoppingList> {
+        .resource(.put, "shopping-lists/\(listID)/stock-answers/\(productID)", body: StockAnswerBody(answer: answer))
     }
 
     /// `POST /shopping-lists/{id}/missing`: states that a product the list counts on is not at home. The server

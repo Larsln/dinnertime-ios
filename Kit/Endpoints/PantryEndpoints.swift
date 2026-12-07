@@ -5,6 +5,7 @@ public enum PantryEndpoints {
     private struct CreateBody: Encodable {
         let productId: Int
         let amount: Double
+        let inPieces: Bool
         let openedOn: DayDate?
         let expiresOn: DayDate?
     }
@@ -40,8 +41,9 @@ public enum PantryEndpoints {
     /// `POST /pantry`: adds an amount of a product.
     ///
     /// Without `expiresOn` the server derives the expiry from the shelf life of the product.
-    public static func create(productID: Int, amount: Double, openedOn: DayDate?, expiresOn: DayDate?) -> Endpoint<PantryItem> {
-        let body = CreateBody(productId: productID, amount: amount, openedOn: openedOn, expiresOn: expiresOn)
+    /// With `inPieces` the amount counts pieces of a product sold by weight or volume.
+    public static func create(productID: Int, amount: Double, inPieces: Bool = false, openedOn: DayDate?, expiresOn: DayDate?) -> Endpoint<PantryItem> {
+        let body = CreateBody(productId: productID, amount: amount, inPieces: inPieces, openedOn: openedOn, expiresOn: expiresOn)
         return .resource(.post, "pantry", body: body)
     }
 

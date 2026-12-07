@@ -1033,6 +1033,142 @@
         }
       }
     },
+    "Check the stock": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorrat prüfen"
+          }
+        }
+      }
+    },
+    "The stock of %@ covers it and is set aside.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Vorrat von %@ reicht dafür und ist vorgemerkt."
+          }
+        }
+      }
+    },
+    "Will be bought. The stock of %@ stays for other meals.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird gekauft. Der Vorrat von %@ bleibt für anderes."
+          }
+        }
+      }
+    },
+    "At home: %@. Is that enough for what is needed?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu Hause: %@. Reicht das für den Bedarf?"
+          }
+        }
+      }
+    },
+    "Buy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaufen"
+          }
+        }
+      }
+    },
+    "Enough": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reicht"
+          }
+        }
+      }
+    },
+    "Change": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändern"
+          }
+        }
+      }
+    },
+    "Counted in": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gezählt in"
+          }
+        }
+      }
+    },
+    "How much is left?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie viel ist noch da?"
+          }
+        }
+      }
+    },
+    "How much is left…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie viel ist noch da …"
+          }
+        }
+      }
+    },
+    "At home: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu Hause: %@"
+          }
+        }
+      }
+    },
+    "%@ left": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "noch %@ da"
+          }
+        }
+      }
+    },
+    "Needed: %@. At home: %@. Is that enough?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebraucht: %1$@. Zu Hause: %2$@. Reicht das dafür?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needed: %1$@. At home: %2$@. Is that enough?"
+          }
+        }
+      }
+    },
     "Category": {
       "localizations": {
         "de": {

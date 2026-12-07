@@ -19,7 +19,7 @@ struct EditPantryAmountView: View {
     var body: some View {
         NavigationStack {
             PaperForm {
-                AmountField(amount: $amount, unit: item.product.baseUnit)
+                AmountField(amount: $amount, unit: item.unit)
             }
             .navigationTitle(Text(verbatim: item.product.name))
             .navigationBarTitleDisplayMode(.inline)

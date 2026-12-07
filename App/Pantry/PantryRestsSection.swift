@@ -46,7 +46,7 @@ struct PantryRestsSection: View {
     }
 
     private func label(of rest: PantryItem) -> String {
-        let amount = AmountFormatter().wholeString(rest.amount, unit: rest.product.baseUnit)
+        let amount = AmountFormatter().wholeString(rest.amount, unit: rest.unit)
         let expiry = rest.expiresOn.map { String(localized: "until \($0.shortText)") }
         return (["\(rest.product.name) \(amount)"] + [expiry].compactMap(\.self)).joined(separator: " · ")
     }

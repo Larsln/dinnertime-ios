@@ -1,7 +1,8 @@
 import DinnertimeKit
 import SwiftUI
 
-/// Asks for amount and dates of a product that goes into the pantry.
+/// Asks for amount and dates of a product that goes into the pantry. Stock of a product sold by weight or
+/// volume can be counted in pieces instead.
 struct PantryItemForm: View {
     let onAdd: (PantryItemDraft) async -> Bool
     let onFinish: () -> Void
@@ -18,7 +19,14 @@ struct PantryItemForm: View {
     var body: some View {
         PaperForm {
             Section {
-                AmountField(amount: $draft.amount, unit: draft.product.baseUnit)
+                AmountField(amount: $draft.amount, unit: draft.unit)
+                if draft.canCountPieces {
+                    Picker("Counted in", selection: $draft.inPieces) {
+                        Text(verbatim: draft.product.baseUnit.name).tag(false)
+                        Text(verbatim: BaseUnit.piece.name).tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                }
             }
             Section {
                 OptionalDatePicker(title: "Opened", date: $draft.openedOn)

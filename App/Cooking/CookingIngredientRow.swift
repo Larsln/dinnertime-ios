@@ -2,7 +2,8 @@ import DinnertimeKit
 import SwiftUI
 
 /// An ingredient line of a meal that is being cooked. Its mark says it was used as the recipe says; the menu
-/// behind it says otherwise.
+/// behind it says otherwise. Where the stock is counted in another measure than the line, as weighed potatoes
+/// for a line in pieces, the menu asks how much of that stock is left.
 struct CookingIngredientRow: View {
     let ingredient: Ingredient
     let scale: Double
@@ -10,6 +11,7 @@ struct CookingIngredientRow: View {
 
     @State private var asksAmount = false
     @State private var amountText = ""
+    @State private var asksLeft = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -46,6 +48,26 @@ struct CookingIngredientRow: View {
         } message: {
             Text(verbatim: [name, unitName].compactMap(\.self).joined(separator: " · "))
         }
+        .alert("How much is left?", isPresented: $asksLeft, presenting: otherStock) { stock in
+            TextField(text: $amountText, prompt: Text(verbatim: stock.unit.label)) {
+                Text("How much is left?")
+            }
+                .numericKeyboard()
+            Button("Apply") {
+                applyLeft(inPieces: stock.inPieces)
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { stock in
+            Text("At home: \(AmountFormatter().wholeString(stock.amount, unit: stock.unit))")
+        }
+    }
+
+    /// Stock of the product in the measure the line does not count in, with the unit it is counted in.
+    private var otherStock: (amount: Double, inPieces: Bool, unit: BaseUnit)? {
+        guard let stock = cooking.otherStock(of: ingredient), let product = ingredient.product else {
+            return nil
+        }
+        return (stock.amount, stock.inPieces, stock.inPieces ? .piece : product.baseUnit)
     }
 
     private var use: IngredientUse? {
@@ -101,6 +123,12 @@ struct CookingIngredientRow: View {
                     asksAmount = true
                 }
             }
+            if otherStock != nil {
+                Button("How much is left…", systemImage: "scalemass") {
+                    amountText = ""
+                    asksLeft = true
+                }
+            }
         }
     }
 
@@ -116,7 +144,15 @@ struct CookingIngredientRow: View {
         case .all: String(localized: "All there is")
         case .some(.none): String(localized: "Not used")
         case let .amount(quantity): [quantity.formatted(.number.precision(.fractionLength(0...2))), unitName].compactMap(\.self).joined(separator: " ")
+        case let .left(amount, inPieces):
+            String(localized: "\(AmountFormatter().wholeString(amount, unit: inPieces ? .piece : ingredient.product?.baseUnit ?? .gram)) left")
         case .recipe, nil: nil
+        }
+    }
+
+    private func applyLeft(inPieces: Bool) {
+        if let amount = Double(amountText.replacingOccurrences(of: ",", with: ".")), amount >= 0 {
+            cooking.uses[ingredient.id] = .left(amount, inPieces: inPieces)
         }
     }
 

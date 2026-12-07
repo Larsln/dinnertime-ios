@@ -24,6 +24,8 @@ final class CookingSession: ErrorReporting {
     private let session: AppSession
     private let recipeIDs: [Int]
     private var lines: [Ingredient] = []
+    /// The pantry as it was when cooking began, to tell where a line meets stock in another measure.
+    private var stock: [PantryItem] = []
 
     private init(session: AppSession, planned: PlannedRecipe) {
         self.session = session
@@ -39,7 +41,24 @@ final class CookingSession: ErrorReporting {
         }
         let fresh = CookingSession(session: session, planned: planned)
         running[planned.meal.id] = fresh
+        Task {
+            await fresh.loadStock()
+        }
         return fresh
+    }
+
+    /// What is at home of the product of a line in the measure the line does not count in, such as weighed
+    /// potatoes for a line in pieces; `nil` where there is none.
+    func otherStock(of ingredient: Ingredient) -> (amount: Double, inPieces: Bool)? {
+        guard let inPieces = ingredient.otherStockInPieces, let product = ingredient.product else {
+            return nil
+        }
+        let amount = stock.filter { $0.product.id == product.id && $0.inPieces == inPieces }.reduce(0) { $0 + $1.amount }
+        return amount > 0 ? (amount, inPieces) : nil
+    }
+
+    private func loadStock() async {
+        stock = (try? await session.send(PantryEndpoints.list)) ?? []
     }
 
     /// Checks a line off as the recipe says, or unchecks it.

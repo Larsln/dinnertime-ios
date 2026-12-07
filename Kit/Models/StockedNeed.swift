@@ -24,13 +24,15 @@ public struct StockedNeed: Decodable, Hashable, Identifiable, Sendable {
     /// Whether the product is permanently in stock.
     public let isStaple: Bool
     public let uses: [Use]
+    /// Stock in another measure the household said covers the need; `nil` for needs the pantry covers by the numbers.
+    public let stockQuestion: StockQuestion?
 
     public var id: Int {
         productID
     }
 
     private enum CodingKeys: String, CodingKey {
-        case name, baseUnit, neededAmount, isStaple, uses
+        case name, baseUnit, neededAmount, isStaple, uses, stockQuestion
         case productID = "productId"
     }
 
@@ -42,6 +44,7 @@ public struct StockedNeed: Decodable, Hashable, Identifiable, Sendable {
         neededAmount = try container.decodeIfPresent(Double.self, forKey: .neededAmount)
         isStaple = try container.decodeIfPresent(Bool.self, forKey: .isStaple) ?? false
         uses = try container.decodeIfPresent([Use].self, forKey: .uses) ?? []
+        stockQuestion = try container.decodeIfPresent(StockQuestion.self, forKey: .stockQuestion)
     }
 
     /// The name with the needed amount, such as "Reis 150 g"; the name alone when no amount is known.

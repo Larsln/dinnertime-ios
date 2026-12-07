@@ -39,6 +39,8 @@ public protocol ShoppingAmounts {
     /// Amount that expires before a recipe uses it.
     var wastedAmount: Double? { get }
     var uses: [ShoppingListItem.Use] { get }
+    /// Stock in another measure that may cover the need; `nil` when there is nothing to ask.
+    var stockQuestion: StockQuestion? { get }
 }
 
 /// One position of a shopping list.
@@ -67,6 +69,7 @@ public struct ShoppingListItem: Decodable, Hashable, Identifiable, Sendable, Sho
     /// Amount that expires before a recipe uses it.
     public let wastedAmount: Double?
     public let uses: [Use]
+    public let stockQuestion: StockQuestion?
     /// Whether the amounts rest on unconfirmed conversions.
     public let isApproximate: Bool
     /// Products bought as this one, each with what it needs.
@@ -115,6 +118,7 @@ public struct ShoppingListItem: Decodable, Hashable, Identifiable, Sendable, Sho
 
     private enum CodingKeys: String, CodingKey {
         case id, label, quantity, isManual, neededAmount, purchaseAmount, packages, extraAmounts
+        case stockQuestion
         case leftoverAmount, wastedAmount, uses, isApproximate, variants, checkedAt, skippedAt, substitute, bought, choices, product
     }
 
@@ -131,6 +135,7 @@ public struct ShoppingListItem: Decodable, Hashable, Identifiable, Sendable, Sho
         leftoverAmount = try container.decodeIfPresent(Double.self, forKey: .leftoverAmount)
         wastedAmount = try container.decodeIfPresent(Double.self, forKey: .wastedAmount)
         uses = try container.decodeIfPresent([Use].self, forKey: .uses) ?? []
+        stockQuestion = try container.decodeIfPresent(StockQuestion.self, forKey: .stockQuestion)
         isApproximate = try container.decodeIfPresent(Bool.self, forKey: .isApproximate) ?? false
         variants = try container.decodeIfPresent([Variant].self, forKey: .variants) ?? []
         checkedAt = try container.decodeIfPresent(Date.self, forKey: .checkedAt)

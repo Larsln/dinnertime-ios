@@ -38,6 +38,7 @@ final class PantryModel: ErrorReporting {
             let endpoint = PantryEndpoints.create(
                 productID: draft.product.id,
                 amount: amount,
+                inPieces: draft.unit == .piece && draft.canCountPieces,
                 openedOn: draft.openedOn.map { DayDate($0) },
                 expiresOn: draft.expiresOn.map { DayDate($0) }
             )

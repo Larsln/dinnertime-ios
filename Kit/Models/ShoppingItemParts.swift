@@ -46,6 +46,7 @@ extension ShoppingListItem {
         public let leftoverAmount: Double?
         public let wastedAmount: Double?
         public let uses: [Use]
+        public let stockQuestion: StockQuestion?
 
         public var id: Int {
             productID
@@ -53,6 +54,7 @@ extension ShoppingListItem {
 
         private enum CodingKeys: String, CodingKey {
             case name, baseUnit, neededAmount, purchaseAmount, packages, extraAmounts, leftoverAmount, wastedAmount, uses
+            case stockQuestion
             case productID = "productId"
         }
 
@@ -68,6 +70,7 @@ extension ShoppingListItem {
             leftoverAmount = try container.decodeIfPresent(Double.self, forKey: .leftoverAmount)
             wastedAmount = try container.decodeIfPresent(Double.self, forKey: .wastedAmount)
             uses = try container.decodeIfPresent([Use].self, forKey: .uses) ?? []
+            stockQuestion = try container.decodeIfPresent(StockQuestion.self, forKey: .stockQuestion)
         }
     }
 

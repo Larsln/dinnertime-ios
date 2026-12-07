@@ -43,6 +43,13 @@ struct ShoppingBoard: View {
                 Text(verbatim: list.startsOn.rangeText(until: list.endsOn))
                     .font(.subheadline)
                     .foregroundStyle(.inkMuted)
+                if !list.stockQuestions().isEmpty {
+                    ShoppingStockQuestions(rows: list.stockQuestions()) { row, answer in
+                        Task {
+                            await model.answerStock(answer, productID: row.productID)
+                        }
+                    }
+                }
                 ForEach(list.openSections) { section in
                     grid(of: section.items) {
                         title(of: section.kind)

@@ -11,6 +11,7 @@
 		007E8B0786528D9DE1DC6DBC /* HomemadeOfflineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B39CAAFFEBA46ED96BFEA8 /* HomemadeOfflineTests.swift */; };
 		0089468E2F46627CB8AC4510 /* WizardDaysStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EA1B12CB99B84E879A46CED /* WizardDaysStep.swift */; };
 		0121AD8BDABDCAE11A5F6141 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 425AE7D2DAE0D9087CACBDFC /* Store.swift */; };
+		0216C189BCDFDD14F241331E /* StockQuestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9E6F28FE6FEFF3F1CD14BB1 /* StockQuestion.swift */; };
 		02ED060A3E9E07C65E54596C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DA1EB14DC64FEE81B714297 /* AppDelegate.swift */; };
 		02F876EF765456AC46ED840B /* ShoppingAddField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DFD53F3293083535DEDB4A7 /* ShoppingAddField.swift */; };
 		049CF645CA101AC73F598174 /* StarScale.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65A9F9A312913273B0E65FD6 /* StarScale.swift */; };
@@ -332,6 +333,7 @@
 		9E95DB2DB9754458E7A8D73B /* DinnerRecipeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A584B8C20163D67761EEC9B8 /* DinnerRecipeCard.swift */; };
 		9F85BC7E3B59A660B2088F48 /* ProductRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1676EA0470D49EC7FBB8B74 /* ProductRow.swift */; };
 		9FB70F0BA00A0BB110574CF6 /* WizardPreviewStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3FFF9CDDA1DB57195BD7482 /* WizardPreviewStep.swift */; };
+		A03F657BD25F6CCED92B20CA /* StockQuestionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B49776970A9224AF9356ECC /* StockQuestionRow.swift */; };
 		A0533135ABC5868B348B905D /* AddPantryItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001CFFDF34988DE220B30798 /* AddPantryItemView.swift */; };
 		A0D89A52FEB4D59F2F36698E /* PlanEntryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE061F12250D6E52996C4DFF /* PlanEntryRow.swift */; };
 		A1205240169B1864B877C06E /* CardRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C05C377963A2EB81D06E2CE /* CardRow.swift */; };
@@ -374,6 +376,7 @@
 		B3375D693F3943D4FC77D520 /* IngredientGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3259108E14AF2B9CACE7F13F /* IngredientGroup.swift */; };
 		B353C9DFA89FA31E2B438F5F /* DinnerStartForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45B6889787C4D0BEE3FA7EC1 /* DinnerStartForm.swift */; };
 		B4244DCDF3F3BDE8AA271F34 /* OIDCAuthorizationRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7242608F17132DA3A42EB659 /* OIDCAuthorizationRequest.swift */; };
+		B45598712F842A926F079524 /* ShoppingStockQuestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13006EAA2B04D7C0C03F021F /* ShoppingStockQuestions.swift */; };
 		B656C1D5C38727D3974592DD /* IngredientUse.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB272EF06B0F343A1CFCDAD8 /* IngredientUse.swift */; };
 		B849B2278BFD11121B2352F9 /* ProductNoteField.swift in Sources */ = {isa = PBXBuildFile; fileRef = B99F0B085EB00B94159E5A49 /* ProductNoteField.swift */; };
 		B90547D2579EFB2663C740BE /* RecipeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 561F2335A0FD684FB612ACE3 /* RecipeDetailView.swift */; };
@@ -410,6 +413,7 @@
 		C8A975FF7ABA84ABB785B65F /* BrandFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC73E3BDC1FDA936FA9EC899 /* BrandFont.swift */; };
 		C935644DDE7E9606E0A2DB30 /* SignInModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57830D4E53E69D0C7D9EBEE3 /* SignInModel.swift */; };
 		C9B5A40D250588C1C34FBE75 /* PhotoImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86351EA6074AF8ABB2AB1A0A /* PhotoImportTests.swift */; };
+		C9E5686859EF4B2F351701FE /* StockMeasureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E0463543EC6292755223AE1 /* StockMeasureTests.swift */; };
 		CB996B8E0BB96DC8C5C014D7 /* ProposalSideToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A76B4A3380F4264EA0183A /* ProposalSideToggle.swift */; };
 		CC2A27EEFD50625B08692DCE /* ServerAddress.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADF01843C06D3BFA7BA16CBC /* ServerAddress.swift */; };
 		CCA7E69E86760364B511D305 /* RecipeFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4218C6A70E70D1796B20FCDE /* RecipeFilterTests.swift */; };
@@ -623,6 +627,7 @@
 		12615F672AA7F0FAEDBE98A1 /* RecipeWideHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeWideHeader.swift; sourceTree = "<group>"; };
 		126D20BDF67FCE9FBC20E305 /* OIDCClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OIDCClient.swift; sourceTree = "<group>"; };
 		1289F4D33F2045649C7E48A4 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		13006EAA2B04D7C0C03F021F /* ShoppingStockQuestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingStockQuestions.swift; sourceTree = "<group>"; };
 		147BBEC18BEF2F1A3E604B5C /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		14CCDCC12F77300CC83CCEB0 /* products-page.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "products-page.json"; sourceTree = "<group>"; };
 		160939B843C6518E78FC1DB0 /* RecipeRatingBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeRatingBlock.swift; sourceTree = "<group>"; };
@@ -697,6 +702,7 @@
 		3A98F51609281A0155BD1D8B /* PlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanView.swift; sourceTree = "<group>"; };
 		3B04E1BB39627C1719B6EEA2 /* StoreSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreSection.swift; sourceTree = "<group>"; };
 		3D46479281151586CB2C3521 /* EditPantryAmountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditPantryAmountView.swift; sourceTree = "<group>"; };
+		3E0463543EC6292755223AE1 /* StockMeasureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockMeasureTests.swift; sourceTree = "<group>"; };
 		3EEECDA116CF626B39C7BA49 /* PlanEntryMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanEntryMenu.swift; sourceTree = "<group>"; };
 		3FE5706481FF2712A1A313CF /* ToolCatalogList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolCatalogList.swift; sourceTree = "<group>"; };
 		4036E3C351BDEB5A6B5F1740 /* KitBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KitBundle.swift; sourceTree = "<group>"; };
@@ -787,6 +793,7 @@
 		6A0ABE36539EF362C41CAE56 /* RenameToolAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenameToolAlert.swift; sourceTree = "<group>"; };
 		6A301B6BAA71DE06001C6ECA /* courses.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = courses.json; sourceTree = "<group>"; };
 		6AB03B641124FB6F60A6F35E /* TestAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestAccount.swift; sourceTree = "<group>"; };
+		6B49776970A9224AF9356ECC /* StockQuestionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockQuestionRow.swift; sourceTree = "<group>"; };
 		6C149FB4D679E383ABA6A3DC /* PlanWeekHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanWeekHeader.swift; sourceTree = "<group>"; };
 		6CBE05C4C61CAC2EBCA353CD /* ShoppingStockNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingStockNote.swift; sourceTree = "<group>"; };
 		6E7A46CCA5BF3324AEA6BB52 /* ImportsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportsModel.swift; sourceTree = "<group>"; };
@@ -1001,6 +1008,7 @@
 		D94A342D06572A0338E157CE /* RecipeGroupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeGroupTests.swift; sourceTree = "<group>"; };
 		D96FFC3F16C0B3671F31DC2F /* PantryRests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PantryRests.swift; sourceTree = "<group>"; };
 		D9CB9F256E75E0CCE4A1D21F /* ProductEditorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductEditorModel.swift; sourceTree = "<group>"; };
+		D9E6F28FE6FEFF3F1CD14BB1 /* StockQuestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockQuestion.swift; sourceTree = "<group>"; };
 		DA918C2AD341F6FB02F7A537 /* CredentialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialStore.swift; sourceTree = "<group>"; };
 		DB2EB4B819FDCD58237A67BE /* ShoppingModel+Settling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShoppingModel+Settling.swift"; sourceTree = "<group>"; };
 		DC454A4BE4E595DD68156241 /* Brand.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Brand.xcassets; sourceTree = "<group>"; };
@@ -1313,6 +1321,7 @@
 				48D66FA2CDFD77C11C526375 /* SideSupport.swift */,
 				E24216B375451347B82A6F69 /* SideTests.swift */,
 				706EA9596037F939A75DDDBF /* StepTextTests.swift */,
+				3E0463543EC6292755223AE1 /* StockMeasureTests.swift */,
 				5D016C71E606220F4C9EE8D4 /* StoreOfflineTests.swift */,
 				AD5541076094388358070AFF /* StoreTests.swift */,
 				B630442821180C5915AF9FB9 /* UpNextTests.swift */,
@@ -1498,6 +1507,8 @@
 				DE7B065C55C3ECC8F1CA8E2D /* SpoiledProduct.swift */,
 				04056747ED6882BF34CD5CEB /* StockedNeed.swift */,
 				E94AF40AB06BDFFBE4EA2412 /* StockLevel.swift */,
+				D9E6F28FE6FEFF3F1CD14BB1 /* StockQuestion.swift */,
+				6B49776970A9224AF9356ECC /* StockQuestionRow.swift */,
 				425AE7D2DAE0D9087CACBDFC /* Store.swift */,
 				3B04E1BB39627C1719B6EEA2 /* StoreSection.swift */,
 				229A584F9A427754B5A0A581 /* Tag.swift */,
@@ -1688,6 +1699,7 @@
 				DB2EB4B819FDCD58237A67BE /* ShoppingModel+Settling.swift */,
 				73856B44F10B444398685FB4 /* ShoppingSettleSection.swift */,
 				6CBE05C4C61CAC2EBCA353CD /* ShoppingStockNote.swift */,
+				13006EAA2B04D7C0C03F021F /* ShoppingStockQuestions.swift */,
 				E73A6781173E6651C3CD866A /* ShoppingTile.swift */,
 				FD4B0B3CF31688BAD4E0FFE9 /* ShoppingView.swift */,
 			);
@@ -2424,6 +2436,7 @@
 				7C50DDC697B720BD0B97164D /* ShoppingModel.swift in Sources */,
 				1F951AFED7B021A513023775 /* ShoppingSettleSection.swift in Sources */,
 				DAE19AE9AA58AF2AD7B27445 /* ShoppingStockNote.swift in Sources */,
+				B45598712F842A926F079524 /* ShoppingStockQuestions.swift in Sources */,
 				36F45E90ECDB1CCF107DB4DA /* ShoppingTile.swift in Sources */,
 				E93D7F582911082EDA71F342 /* ShoppingView.swift in Sources */,
 				964E83EA9482FBD9BD54C61B /* SidePickerView.swift in Sources */,
@@ -2587,6 +2600,8 @@
 				049CF645CA101AC73F598174 /* StarScale.swift in Sources */,
 				90C4A1DE75C14504F7DBB056 /* StepText.swift in Sources */,
 				3B8C36621DC5B66CE72BBEA9 /* StockLevel.swift in Sources */,
+				0216C189BCDFDD14F241331E /* StockQuestion.swift in Sources */,
+				A03F657BD25F6CCED92B20CA /* StockQuestionRow.swift in Sources */,
 				E9CDF6F09983C83DFF9320FE /* StockedNeed.swift in Sources */,
 				0121AD8BDABDCAE11A5F6141 /* Store.swift in Sources */,
 				0737CB5B1B6DF8E04D281151 /* StoreEndpoints.swift in Sources */,
@@ -2650,6 +2665,7 @@
 				689A386EFDE422BD1EE14836 /* SideSupport.swift in Sources */,
 				FD77312F78C0B0D1190685F9 /* SideTests.swift in Sources */,
 				956DCBABB29A05F5E16F6A0C /* StepTextTests.swift in Sources */,
+				C9E5686859EF4B2F351701FE /* StockMeasureTests.swift in Sources */,
 				F72A0CA71B58597A91EFBD64 /* StoreOfflineTests.swift in Sources */,
 				8096F2535FB7BA0A7DD3B11C /* StoreTests.swift in Sources */,
 				720FDDF6F551D647E7C5F0AC /* UpNextTests.swift in Sources */,
