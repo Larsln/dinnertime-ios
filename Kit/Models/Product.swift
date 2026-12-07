@@ -109,6 +109,11 @@ public struct ProductConversion: Decodable, Hashable, Identifiable, Sendable {
     /// Amount of the base unit; `nil` when the unit cannot be converted for this product.
     public let amountInBase: Double?
     public let status: ReviewStatus
-    /// `ai`, `user` or `import`.
+    /// `ai`, `user`, `import` or `rule`.
     public let source: String
+
+    /// Whether a rule settles the unit as not convertible, as with pieces of a product sold by weight.
+    public var isLocked: Bool {
+        source == "rule"
+    }
 }

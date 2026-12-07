@@ -1023,6 +1023,16 @@
         }
       }
     },
+    "Is never converted": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird nie umgerechnet"
+          }
+        }
+      }
+    },
     "Category": {
       "localizations": {
         "de": {

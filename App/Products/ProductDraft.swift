@@ -8,6 +8,8 @@ struct ProductDraft {
         var amount: Double?
         /// Whether the unit can be converted for the product; without it no amount is saved.
         var isConvertible = true
+        /// Whether a rule settles the unit as not convertible, so there is nothing to choose or save.
+        var isLocked = false
 
         /// The amount to save: `nil` for a unit that cannot be converted.
         var savedAmount: Double? {
@@ -16,7 +18,7 @@ struct ProductDraft {
 
         /// Whether the row states something to save.
         var isComplete: Bool {
-            !isConvertible || (amount ?? 0) > 0
+            !isLocked && (!isConvertible || (amount ?? 0) > 0)
         }
 
         var id: Int {
@@ -53,7 +55,7 @@ struct ProductDraft {
         note = product.note ?? ""
         buyAs = product.buyAs
         generic = product.generic
-        conversions = (product.conversions ?? []).map { Conversion(unit: $0.unit, amount: $0.amountInBase, isConvertible: $0.amountInBase != nil) }
+        conversions = (product.conversions ?? []).map { Conversion(unit: $0.unit, amount: $0.amountInBase, isConvertible: $0.amountInBase != nil, isLocked: $0.isLocked) }
     }
 
     /// Whether the draft can be saved.

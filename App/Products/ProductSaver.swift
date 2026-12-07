@@ -8,9 +8,12 @@ struct ProductSaver {
     let draft: ProductDraft
 
     /// Updates the product and its conversions, and confirms all of it if asked to.
+    /// A new base unit makes the server start the conversions over, so the rows of the old one are not sent.
     func save(confirming: Bool) async throws {
         _ = try await session.send(ProductEndpoints.update(id: product.id, draft.input))
-        try await saveConversions()
+        if draft.baseUnit == product.baseUnit {
+            try await saveConversions()
+        }
         if confirming {
             _ = try await session.send(ProductEndpoints.confirm(id: product.id))
         }
